@@ -57,7 +57,7 @@
       </p>
     </td>
     <td width="50%" valign="top">
-      <h3 align="left">🦀 <a href="https://github.com/kk376/ferrisfetch">ferrisfetch</a></h3>
+      <h3 align="left">🦀 <a href="https://github.com/kk376/kkfetch">kkfetch</a></h3>
       <p>A fast, lightweight ASCII system information fetch tool written in Rust with 26+ distro emblems and multi-platform packaging (Homebrew, PPA, Copr, AUR, Deb, RPM).</p>
       <p>
         <img src="https://img.shields.io/badge/Rust-Open_Source-000000?style=flat-square&logo=rust&logoColor=white" />
