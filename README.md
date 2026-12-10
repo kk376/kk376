@@ -33,6 +33,14 @@
 
 ---
 
+### About
+
+Based in Kaman, Rajasthan, India, currently studying Data Analytics while building Python backends and open-source CLI/Linux utilities. Open to Data Analytics and Python Backend roles.
+
+Thanks to [Andrew Grant (`Andrew6rant`)](https://github.com/Andrew6rant/Andrew6rant) for the dual-theme SVG terminal card idea behind the profile header above.
+
+---
+
 ### Tech Stack & Tooling
 
 <div align="center">
