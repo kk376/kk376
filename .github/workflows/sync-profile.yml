@@ -1,0 +1,49 @@
+name: Sync Profile Card
+
+on:
+  schedule:
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "profile_card/**"
+      - "assets/portrait.json"
+      - ".github/workflows/sync-profile.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run unit tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Sync GitHub stats and render SVGs
+        env:
+          ACCESS_TOKEN: ${{ secrets.ACCESS_TOKEN || github.token }}
+          USER_NAME: ${{ github.repository_owner }}
+        run: python3 -m profile_card sync
+
+      - name: Commit updated profile cards
+        run: |
+          if git diff --quiet -- dark_mode.svg light_mode.svg cache/stats_cache.json; then
+            echo "No profile card changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dark_mode.svg light_mode.svg cache/stats_cache.json
+          git commit -m "chore(profile): sync stats and uptime"
+          git push

@@ -1,0 +1,80 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1076px" height="568px" viewBox="0 0 1076 568" font-family="MonoFallback,'JetBrains Mono','Cascadia Code','Fira Code',Consolas,'DejaVu Sans Mono','Liberation Mono',monospace" font-size="14px">
+<style>
+@font-face {
+  font-family: 'MonoFallback';
+  src: local('JetBrains Mono'), local('Cascadia Code'), local('Fira Code'), local('Consolas'), local('DejaVu Sans Mono');
+  font-display: swap;
+}
+.header { fill: #cba6f7; font-weight: 700; }
+.section { fill: #cba6f7; font-weight: 700; }
+.key { fill: #fab387; font-weight: 600; }
+.value { fill: #89b4fa; }
+.dots { fill: #585b70; }
+.add { fill: #a6e3a1; font-weight: 600; }
+.del { fill: #f38ba8; font-weight: 600; }
+.p-hair { fill: #b4befe; }
+.p-skin { fill: #f5e0dc; }
+.p-suit { fill: #9399b2; }
+.p-accent { fill: #cba6f7; }
+text, tspan { white-space: pre; }
+</style>
+<rect x="0.5" y="0.5" width="1075" height="567" rx="14" fill="#1e1e2e" stroke="#313244" stroke-width="1"/>
+<rect x="12" y="12" width="374" height="544" rx="10" fill="#181825"/>
+<text x="22" y="32" fill="#cdd6f4" class="ascii">
+<tspan x="22" y="32">                                          </tspan>
+<tspan x="22" y="50">                                          </tspan>
+<tspan x="22" y="68">                   <tspan class="p-skin">+=++</tspan><tspan class="p-hair">=</tspan><tspan class="p-skin">+</tspan>                 </tspan>
+<tspan x="22" y="86">               <tspan class="p-hair">+===-==========</tspan><tspan class="p-skin">*</tspan>           </tspan>
+<tspan x="22" y="104">             <tspan class="p-accent">+</tspan><tspan class="p-hair">=---------=======+</tspan><tspan class="p-skin">*</tspan>         </tspan>
+<tspan x="22" y="122">           <tspan class="p-hair">=--------------=--=-===</tspan>        </tspan>
+<tspan x="22" y="140">          <tspan class="p-hair">=--::------------=------=</tspan>       </tspan>
+<tspan x="22" y="158">        <tspan class="p-skin">+</tspan><tspan class="p-hair">=---:::--------==-------===</tspan>      </tspan>
+<tspan x="22" y="176">         <tspan class="p-hair">--:</tspan><tspan class="p-accent">:</tspan><tspan class="p-hair">-=-</tspan><tspan class="p-accent">:::--</tspan><tspan class="p-hair">--</tspan><tspan class="p-accent">--</tspan><tspan class="p-hair">-----=--==</tspan><tspan class="p-skin">+</tspan>      </tspan>
+<tspan x="22" y="194">         <tspan class="p-hair">--:</tspan><tspan class="p-skin">+##%%%@%%%%%%%#%###+</tspan><tspan class="p-hair">-==</tspan>       </tspan>
+<tspan x="22" y="212">        <tspan class="p-skin">*</tspan><tspan class="p-accent">:</tspan><tspan class="p-hair">:</tspan><tspan class="p-skin">+*=-==+#%@@@@@%%#%%%*</tspan><tspan class="p-hair">=</tspan><tspan class="p-accent">:</tspan><tspan class="p-hair">=</tspan>       </tspan>
+<tspan x="22" y="230">         <tspan class="p-skin">+</tspan><tspan class="p-accent">:</tspan><tspan class="p-skin">***####*=#%@#*++##*+#+=</tspan>        </tspan>
+<tspan x="22" y="248">         <tspan class="p-skin">+**#+=+=##**@@#**+*%%@%##</tspan>        </tspan>
+<tspan x="22" y="266">         <tspan class="p-skin">=##%%%%%%#*#@@%%###*#%%#</tspan>         </tspan>
+<tspan x="22" y="284">         <tspan class="p-skin">##%@@@@@%*#%@@%@@@@@@@%*</tspan>         </tspan>
+<tspan x="22" y="302">         <tspan class="p-skin">#*%%@@@%***%@@@%@@@@@@@</tspan>          </tspan>
+<tspan x="22" y="320">          <tspan class="p-skin">**##*#####*###@%#%@@@%</tspan>          </tspan>
+<tspan x="22" y="338">        <tspan class="p-suit">=-</tspan><tspan class="p-skin">**#%*+++*#%%%%%#*+#%%</tspan>           </tspan>
+<tspan x="22" y="356"><tspan class="p-suit">====---:::</tspan><tspan class="p-accent">:</tspan><tspan class="p-skin">+*###*****#**#%%%%%+</tspan><tspan class="p-suit">=</tspan>          </tspan>
+<tspan x="22" y="374"><tspan class="p-suit">------:::::</tspan><tspan class="p-accent">:</tspan><tspan class="p-skin">+*#######%%%@%%#+</tspan><tspan class="p-accent">:</tspan><tspan class="p-suit">-=--===</tspan><tspan class="p-accent">=</tspan>    </tspan>
+<tspan x="22" y="392"><tspan class="p-suit">-----:::-:::</tspan><tspan class="p-accent">:=</tspan><tspan class="p-skin">+*#%%@@@@@%%#</tspan><tspan class="p-accent">:</tspan><tspan class="p-suit">-----------==</tspan><tspan class="p-accent">=</tspan></tspan>
+<tspan x="22" y="410"><tspan class="p-suit">----------::::</tspan><tspan class="p-accent">++-=*##**+#*</tspan><tspan class="p-suit">:------::-----=-</tspan></tspan>
+<tspan x="22" y="428"><tspan class="p-suit">------:----::::</tspan><tspan class="p-accent">*#*+++#%%+</tspan><tspan class="p-suit">:-------::-------</tspan></tspan>
+<tspan x="22" y="446"><tspan class="p-suit">---:---------::</tspan><tspan class="p-accent">-%%%%%%#</tspan><tspan class="p-suit">::--------::-------</tspan></tspan>
+<tspan x="22" y="464"><tspan class="p-suit">--:-----------::</tspan><tspan class="p-accent">=%%%#*-</tspan><tspan class="p-suit">::------::::-------</tspan></tspan>
+<tspan x="22" y="482"><tspan class="p-suit">--:-----------:::</tspan><tspan class="p-accent">=**+-</tspan><tspan class="p-suit">::------:::---------</tspan></tspan>
+<tspan x="22" y="500"><tspan class="p-suit">--::-----------::::-:::------:::----------</tspan></tspan>
+<tspan x="22" y="518"><tspan class="p-suit">--::------------::::::-----::-------------</tspan></tspan>
+<tspan x="22" y="536"><tspan class="p-suit">--::-----------:::::::-----::-------------</tspan></tspan>
+</text>
+<text x="404" y="38" fill="#cdd6f4">
+<tspan x="404" y="38"><tspan class="header">kushagra@kk376</tspan> <tspan class="dots">—————————————————————————————————————————————————————————————</tspan></tspan>
+<tspan x="404" y="59"><tspan class="dots">. </tspan><tspan class="key">Status</tspan><tspan class="dots">: ......................... </tspan><tspan class="value">Studying Data Analytics · Seeking Roles</tspan></tspan>
+<tspan x="404" y="79"><tspan class="dots">. </tspan><tspan class="key">Location</tspan><tspan class="dots">: ....................................... </tspan><tspan class="value">Kaman, Rajasthan, India</tspan></tspan>
+<tspan x="404" y="99"><tspan class="dots">. </tspan><tspan class="key">Uptime</tspan><tspan class="dots">: ...................................... </tspan><tspan class="value">25 years, 9 months, 5 days</tspan></tspan>
+<tspan x="404" y="119"><tspan class="dots">. </tspan><tspan class="key">OS</tspan><tspan class="dots">: ............................ </tspan><tspan class="value">Fedora Linux 45 (GNOME 51.1), Windows 11</tspan></tspan>
+<tspan x="404" y="139"><tspan class="dots">. </tspan><tspan class="key">Terminal</tspan><tspan class="dots">: ........................ </tspan><tspan class="value">Ghostty (zsh), Windows Terminal (pwsh)</tspan></tspan>
+<tspan x="404" y="170"><tspan class="section">- Tech Stack</tspan> <tspan class="dots">———————————————————————————————————————————————————————————————</tspan></tspan>
+<tspan x="404" y="191"><tspan class="dots">. </tspan><tspan class="key">Data &amp; Viz</tspan><tspan class="dots">: .................. </tspan><tspan class="value">NumPy, Pandas, Matplotlib, Seaborn, Plotly</tspan></tspan>
+<tspan x="404" y="211"><tspan class="dots">. </tspan><tspan class="key">Analytics &amp; DB</tspan><tspan class="dots">: ............................. </tspan><tspan class="value">Excel, Power BI, PostgreSQL</tspan></tspan>
+<tspan x="404" y="231"><tspan class="dots">. </tspan><tspan class="key">Backend &amp; API</tspan><tspan class="dots">: ........................ </tspan><tspan class="value">Python, FastAPI, Django, REST API</tspan></tspan>
+<tspan x="404" y="251"><tspan class="dots">. </tspan><tspan class="key">DevOps &amp; Tools</tspan><tspan class="dots">: ........... </tspan><tspan class="value">Linux, Git, GitHub, Docker, CI/CD, Deployment</tspan></tspan>
+<tspan x="404" y="271"><tspan class="dots">. </tspan><tspan class="key">Languages</tspan><tspan class="dots">: ...................................... </tspan><tspan class="value">Hindi, English, Punjabi</tspan></tspan>
+<tspan x="404" y="302"><tspan class="section">- Projects &amp; Hobbies</tspan> <tspan class="dots">———————————————————————————————————————————————————————</tspan></tspan>
+<tspan x="404" y="323"><tspan class="dots">. </tspan><tspan class="key">Projects</tspan><tspan class="dots">: ............... </tspan><tspan class="value">kkfetch, kktypr, kkpdf-zed, fedora-post-install</tspan></tspan>
+<tspan x="404" y="343"><tspan class="dots">. </tspan><tspan class="key">Hobbies</tspan><tspan class="dots">: .... </tspan><tspan class="value">Linux, Open Source, AI Agents, Mechanical Keyboards, Gaming</tspan></tspan>
+<tspan x="404" y="374"><tspan class="section">- Contact</tspan> <tspan class="dots">——————————————————————————————————————————————————————————————————</tspan></tspan>
+<tspan x="404" y="395"><tspan class="dots">. </tspan><tspan class="key">Email</tspan><tspan class="dots">: ............................................ </tspan><tspan class="value">kkushagra86@gmail.com</tspan></tspan>
+<tspan x="404" y="415"><tspan class="dots">. </tspan><tspan class="key">LinkedIn</tspan><tspan class="dots">: ............................. </tspan><tspan class="value">linkedin.com/in/kushagra-kumar376</tspan></tspan>
+<tspan x="404" y="435"><tspan class="dots">. </tspan><tspan class="key">X</tspan><tspan class="dots">: ................................................. </tspan><tspan class="value">x.com/kushagra376264</tspan></tspan>
+<tspan x="404" y="466"><tspan class="section">- GitHub Stats</tspan> <tspan class="dots">—————————————————————————————————————————————————————————————</tspan></tspan>
+<tspan x="404" y="487"><tspan class="dots">. </tspan><tspan class="key">Repos</tspan><tspan class="dots">: .............. </tspan><tspan class="value">18</tspan><tspan class="dots"> {</tspan><tspan class="key">Contributed</tspan><tspan class="dots">: </tspan><tspan class="value">37</tspan><tspan class="dots">}</tspan><tspan class="dots"> | </tspan><tspan class="key">Stars</tspan><tspan class="dots">: ................... </tspan><tspan class="value">66</tspan></tspan>
+<tspan x="404" y="507"><tspan class="dots">. </tspan><tspan class="key">Commits</tspan><tspan class="dots">: ........................... </tspan><tspan class="value">1,937</tspan><tspan class="dots"> | </tspan><tspan class="key">Followers</tspan><tspan class="dots">: ................ </tspan><tspan class="value">5</tspan></tspan>
+<tspan x="404" y="527"><tspan class="dots">. </tspan><tspan class="key">Lines of Code</tspan><tspan class="dots">: .......................... </tspan><tspan class="value">210,879</tspan><tspan class="dots"> ( </tspan><tspan class="add">515,576++</tspan><tspan class="dots">, </tspan><tspan class="del">304,697--</tspan><tspan class="dots"> )</tspan></tspan>
+</text>
+</svg>

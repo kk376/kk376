@@ -1,0 +1,82 @@
+"""Command-line interface for portrait generation, GitHub sync, and offline SVG rendering."""
+
+from __future__ import annotations
+
+import argparse
+import os
+import sys
+from pathlib import Path
+
+from profile_card.ascii_portrait import generate_portrait_from_image, load_portrait, save_portrait
+from profile_card.config import DEFAULT_PROFILE, GitHubStats, LATTE_THEME, MOCHA_THEME
+from profile_card.github_client import GitHubStatsClient
+from profile_card.svg_renderer import render_profile_svg
+
+DEFAULT_PORTRAIT_PATH = Path("assets/portrait.json")
+DEFAULT_CACHE_PATH = Path("cache/stats_cache.json")
+DEFAULT_STATS_SNAPSHOT = GitHubStats(
+    owned_repos=18,
+    contributed_repos=20,
+    stars=65,
+    commits=1922,
+    followers=5,
+    loc_added=0,
+    loc_deleted=0,
+)
+
+
+def _write_svgs(root: Path, stats: GitHubStats, portrait_path: Path) -> None:
+    portrait = load_portrait(portrait_path)
+    dark_svg = render_profile_svg(DEFAULT_PROFILE, stats, portrait, MOCHA_THEME)
+    light_svg = render_profile_svg(DEFAULT_PROFILE, stats, portrait, LATTE_THEME)
+    (root / "dark_mode.svg").write_text(dark_svg, encoding="utf-8")
+    (root / "light_mode.svg").write_text(light_svg, encoding="utf-8")
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Build and sync Catppuccin GitHub profile SVGs")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    p_portrait = sub.add_parser("portrait", help="Generate Catppuccin ASCII portrait JSON from local photo")
+    p_portrait.add_argument("--photo", type=Path, required=True, help="Local photo path (must stay gitignored)")
+    p_portrait.add_argument("--output", type=Path, default=DEFAULT_PORTRAIT_PATH)
+
+    p_sync = sub.add_parser("sync", help="Fetch live GitHub stats and regenerate dark/light SVGs")
+    p_sync.add_argument("--portrait", type=Path, default=DEFAULT_PORTRAIT_PATH)
+    p_sync.add_argument("--cache", type=Path, default=DEFAULT_CACHE_PATH)
+    p_sync.add_argument("--root", type=Path, default=Path("."))
+
+    p_render = sub.add_parser("render", help="Render dark/light SVGs locally without network calls")
+    p_render.add_argument("--portrait", type=Path, default=DEFAULT_PORTRAIT_PATH)
+    p_render.add_argument("--root", type=Path, default=Path("."))
+
+    args = parser.parse_args(argv)
+
+    if args.command == "portrait":
+        portrait = generate_portrait_from_image(args.photo)
+        save_portrait(portrait, args.output)
+        print(f"Saved ASCII portrait ({portrait.cols}x{len(portrait.dark_rows)}) to {args.output}")
+        return 0
+
+    if args.command == "sync":
+        token = os.environ.get("ACCESS_TOKEN") or os.environ.get("GITHUB_TOKEN") or ""
+        username = os.environ.get("USER_NAME") or DEFAULT_PROFILE.username
+        client = GitHubStatsClient(username=username, token=token, cache_path=args.cache)
+        stats = client.fetch_stats()
+        _write_svgs(args.root, stats, args.portrait)
+        print(
+            f"Synced @{username}: repos={stats.owned_repos} ({stats.contributed_repos} contrib), "
+            f"stars={stats.stars}, commits={stats.commits}, loc={stats.loc_net:+d}"
+        )
+        return 0
+
+    if args.command == "render":
+        _write_svgs(args.root, DEFAULT_STATS_SNAPSHOT, args.portrait)
+        print("Rendered dark_mode.svg and light_mode.svg")
+        return 0
+
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

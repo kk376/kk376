@@ -1,0 +1,26 @@
+# Raw personal photos (must stay local, never committed or pushed)
+PXL_20251123_004836856.jpg
+PXL_*.jpg
+*.jpg
+*.jpeg
+*.png
+
+# Local secrets & environments
+.env
+.env.*
+.venv/
+venv/
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db

@@ -1,0 +1,219 @@
+{
+  "repos": {
+    "029e67f5289a2511844fcf4aa7416f12f7d5d421d8b7a954bb17d5f7e23edb50": {
+      "additions": 9746,
+      "commits": 39,
+      "deletions": 2852
+    },
+    "0df52ed0fac93f380ffc446349145065756f12c3a10b26a8134441527022d9ae": {
+      "additions": 0,
+      "commits": 498,
+      "deletions": 0
+    },
+    "16450f3f9c95ba5278cad759d16995c0faac4c801f7c556a6bfa4ceac779e20a": {
+      "additions": 3281,
+      "commits": 22,
+      "deletions": 411
+    },
+    "189aeb38443b8e92a5813f441da7847d85835f7351a52f28111b7ad13a3658e2": {
+      "additions": 4097,
+      "commits": 14,
+      "deletions": 56
+    },
+    "19697613430fe16ad02c69babbada90f9928a351069c2c1bbe4023e504035a09": {
+      "additions": 329,
+      "commits": 334,
+      "deletions": 14
+    },
+    "1b88c1b3423a0a73bb04699f2f7262b54106d10f8f92fa7f473741c9f5cf148b": {
+      "additions": 107,
+      "commits": 356,
+      "deletions": 4
+    },
+    "21f7dd4ace6ef91328b69f086c9852e3d5e4308f21766184641245f98cf28b91": {
+      "additions": 303,
+      "commits": 6,
+      "deletions": 132
+    },
+    "247c3e888af227b5e79fd8ca9f76a5a2e443261dd737f4d0cb8ca1c17403419c": {
+      "additions": 0,
+      "commits": 522,
+      "deletions": 0
+    },
+    "30bd44e26d0f09ab409f3b21f05975afcdae1ed121bd1d3a3159bc3b9ee05483": {
+      "additions": 210,
+      "commits": 8665,
+      "deletions": 3
+    },
+    "31427b0cbc337cd6630d09687e80f054b98272201ef68f7fbcddc67b4fa4a311": {
+      "additions": 632,
+      "commits": 17,
+      "deletions": 39
+    },
+    "32256d3e0c6299eecbaeda1b731efddd27c3df15ab17a27ce416c1f3a5d514a0": {
+      "additions": 1757,
+      "commits": 220,
+      "deletions": 257
+    },
+    "40477a284a050b7799db329b9b4bfc5472c5cb1a90f10c5eb029aee01ff7c503": {
+      "additions": 63489,
+      "commits": 116,
+      "deletions": 59958
+    },
+    "47fc57b6053182158d5e5fb6ee4431a6d9f24f5d9da0a7d60b9793195631821d": {
+      "additions": 0,
+      "commits": 1973,
+      "deletions": 0
+    },
+    "4ad74894e06e41c651f5f583ba486251a732ed6cfe1264609514de4d35ed47f1": {
+      "additions": 25050,
+      "commits": 153,
+      "deletions": 15556
+    },
+    "4d0c5d9610badb7df1322d8c17b9e6addd1f404c81efe584b90b15b7e26fdb85": {
+      "additions": 491,
+      "commits": 8,
+      "deletions": 18
+    },
+    "504676ee52b5d44d0be2fc91a6aa5cb4e024aa69664bbf2587d898d48972058e": {
+      "additions": 0,
+      "commits": 316,
+      "deletions": 0
+    },
+    "5609a61fcfbdbacf114500384d558d6f037084dc2788800bb78c50187e4d2e60": {
+      "additions": 0,
+      "commits": 2104,
+      "deletions": 0
+    },
+    "63b11a6bd83029ca05f2503ff223007b87476fc65f6bbaebd84724debab1c8d2": {
+      "additions": 603,
+      "commits": 7,
+      "deletions": 10
+    },
+    "85b4197fb0fd82388434e8787c9913f6a0098c556f1c5aafa551bbcd142e0acc": {
+      "additions": 224,
+      "commits": 3660,
+      "deletions": 5
+    },
+    "86b1005bbb3e3a67a7c4d12a1902d0b69eb69670d4c49934d7d1f0d4335c317a": {
+      "additions": 758,
+      "commits": 76,
+      "deletions": 281
+    },
+    "8c4f3c51603cf05c3fb3abb0676173936e3d0abf91833a862b30f4e3839f6132": {
+      "additions": 229,
+      "commits": 1525,
+      "deletions": 12
+    },
+    "8efdb3645ff5a92aed0fe82a515053a3034edceface4cf84aa86078489b37fba": {
+      "additions": 0,
+      "commits": 363,
+      "deletions": 0
+    },
+    "9c7edee230984d419964b5c868e15664c3d1bf34cdad75a1ab210bde9a792971": {
+      "additions": 19524,
+      "commits": 42,
+      "deletions": 5445
+    },
+    "9fdcffcaa5d2ba1a798701663885a9de2e13c113473f5da11273962a8d8cbd62": {
+      "additions": 109,
+      "commits": 1344,
+      "deletions": 9
+    },
+    "aafadebe7340a3da1518e6c043a3dd195e52b89505a22e86da44c0e7f693c003": {
+      "additions": 66926,
+      "commits": 3241,
+      "deletions": 44641
+    },
+    "aeb675e260de5512a6852fba4ab29398540a09a5dbd3cbb28f4f89a051c39eeb": {
+      "additions": 0,
+      "commits": 3385,
+      "deletions": 0
+    },
+    "af31e269865da49e9b7515da3d626c5cd91638ee2646fa318c621096532993e7": {
+      "additions": 0,
+      "commits": 2860,
+      "deletions": 0
+    },
+    "b0762860a3f42b9401dd85e46c4791cf21e83aa1e222183380840c91b7d93251": {
+      "additions": 33670,
+      "commits": 62,
+      "deletions": 27203
+    },
+    "b08f8b2a8b172bbf3842c1f99a13e583fa4f5e952edc59fc8371001854ec48db": {
+      "additions": 132283,
+      "commits": 3512,
+      "deletions": 94475
+    },
+    "bcf1e2ea4e988be4d79771c57118991dc5f4d7892e0adfbb3391ee419e1031fd": {
+      "additions": 88,
+      "commits": 8926,
+      "deletions": 2
+    },
+    "c03c615edd44acd01e67eaf131ed20c57d78b9d5f47628f22de16871e7f1f20a": {
+      "additions": 1367,
+      "commits": 4748,
+      "deletions": 193
+    },
+    "c1034b257fa962c7810ee3be74fb36400dfd79302aac87922f43823b4128ff2d": {
+      "additions": 0,
+      "commits": 1808,
+      "deletions": 0
+    },
+    "c3177c0fb11d45cccc3e61951936bd906343341ab98212a77125a1dbc4b131f7": {
+      "additions": 96429,
+      "commits": 437,
+      "deletions": 40650
+    },
+    "c40f1506a475f06b3e4280049ad98b6cb11b00f2e9396a0a3cf910c5d0ba658e": {
+      "additions": 139,
+      "commits": 2690,
+      "deletions": 45
+    },
+    "cadf65b2137ba7cbc1dfb6d34fc18451c53011996a4b8724cf2de53d43169e8e": {
+      "additions": 1900,
+      "commits": 21,
+      "deletions": 142
+    },
+    "d5220d259085d4e57574e65a33be3c208279c91fad32d5e6c7501bb9d5e77791": {
+      "additions": 9290,
+      "commits": 87,
+      "deletions": 414
+    },
+    "e446b764193ea17ebaa2ffeb64cd164f92c098d3937fefb576df13904ba75e8a": {
+      "additions": 1201,
+      "commits": 10,
+      "deletions": 412
+    },
+    "ea441f6056accf67e2cf92f8f355454409f5f0522bb2e211aab3dc1e200e3cc7": {
+      "additions": 0,
+      "commits": 4061,
+      "deletions": 0
+    },
+    "eccbffa8f6543341c37d0ccf4385ef8fd874eaab8efcfff43690fb75826a8c76": {
+      "additions": 40187,
+      "commits": 273,
+      "deletions": 11427
+    },
+    "f04f5286800aded3e69036e69aa810ecc88d91b83c5f430bfca96cf82e49a82e": {
+      "additions": 0,
+      "commits": 3929,
+      "deletions": 0
+    },
+    "f751aa5adbc5717e9f1a4b5a5e25abdcb4b2a47a7d9ace54755ac3faf5301bda": {
+      "additions": 1157,
+      "commits": 16,
+      "deletions": 31
+    }
+  },
+  "years": {
+    "2018": 1,
+    "2019": 0,
+    "2020": 0,
+    "2021": 0,
+    "2022": 0,
+    "2023": 0,
+    "2024": 2,
+    "2025": 0
+  }
+}
