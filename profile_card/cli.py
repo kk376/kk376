@@ -10,6 +10,7 @@ from pathlib import Path
 from profile_card.ascii_portrait import generate_portrait_from_image, load_portrait, save_portrait
 from profile_card.config import DEFAULT_PROFILE, GitHubStats, LATTE_THEME, MOCHA_THEME
 from profile_card.github_client import GitHubStatsClient
+from profile_card.readme_sync import sync_readme_file
 from profile_card.svg_renderer import render_profile_svg
 
 DEFAULT_PORTRAIT_PATH = Path("assets/portrait.json")
@@ -64,9 +65,11 @@ def main(argv: list[str] | None = None) -> int:
         client = GitHubStatsClient(username=username, token=token, cache_path=args.cache)
         stats = client.fetch_stats()
         _write_svgs(args.root, stats, args.portrait)
+        sync_readme_file(args.root / "README.md", stats.upstream_prs, stats.upstream_repos)
         print(
             f"Synced @{username}: repos={stats.owned_repos} ({stats.contributed_repos} contrib), "
-            f"stars={stats.stars}, commits={stats.commits}, loc={stats.loc_net:+d}"
+            f"stars={stats.stars}, commits={stats.commits}, loc={stats.loc_net:+d}, "
+            f"upstream={stats.upstream_prs}/{stats.upstream_repos}"
         )
         return 0
 

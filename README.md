@@ -11,7 +11,7 @@
 <br/><br/>
 
 <a href="https://github.com/kk376">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=20&duration=3000&pause=1000&color=CBA6F7&center=true&vCenter=true&width=780&lines=Studying+Data+Analytics+%C2%B7+NumPy%2C+Pandas%2C+Power+BI%2C+PostgreSQL;Python+Backend+Engineering+%C2%B7+FastAPI%2C+Django%2C+REST+APIs;Fedora+Linux+45+(GNOME+51.1)+%2B+Ghostty+(zsh)+%C2%B7+Windows+11+(pwsh);31+Merged+Upstream+PRs+Across+19+External+Repositories;Building+Rust+%26+Linux+tooling+(kkfetch%2C+kktypr%2C+kkpdf-zed);Open+to+Data+Analytics+%26+Python+Backend+Roles" alt="Typing SVG Subtitle" />
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=20&duration=3000&pause=1000&color=CBA6F7&center=true&vCenter=true&width=780&lines=Studying+Data+Analytics+%C2%B7+Python%2C+PostgreSQL%2C+Power+BI;31+Merged+Upstream+PRs+Across+19+External+Repositories;Building+kkfetch%2C+kktypr%2C+kkpdf-zed+%26+fedora-post-install" alt="Typing SVG Subtitle" />
 </a>
 
 <br/><br/>
@@ -80,25 +80,23 @@ Thanks to [Andrew Grant (`Andrew6rant`)](https://github.com/Andrew6rant/Andrew6r
 
 ---
 
-### Technical Competency Matrix
+### Focus & Operational Context
 
-| Engineering Domain | Primary Toolkit & Stack | Operational Context |
-| :--- | :--- | :--- |
-| **Data Analytics & BI** | Python, NumPy, Pandas, Matplotlib, Seaborn, Plotly, Excel, Power BI | Exploratory analysis, data cleaning, visual storytelling, BI reporting |
-| **Backend & Databases** | Python, FastAPI, Django, PostgreSQL, REST API | API services, relational schema design, query optimization |
-| **DevOps & Delivery** | Linux, Docker, Git, GitHub, CI/CD, Deployment | Containerized builds, automated testing, reproducible releases |
-| **Daily Environments** | Fedora Linux 45 (GNOME 51.1), Ghostty (`zsh`), Windows 11, Windows Terminal (`pwsh`) | Cross-platform shell workflows, open-source CLI and system utilities |
-| **Spoken Languages** | Hindi, English, Punjabi | Technical collaboration and documentation |
+| Domain | Operational Context |
+| :--- | :--- |
+| **Data Analytics & BI** | Data cleaning, exploratory analysis, and reporting with Python, Pandas, Excel, and Power BI |
+| **Backend & APIs** | Building REST APIs and data-backed services with FastAPI, Django, and PostgreSQL |
+| **Systems & Tooling** | Cross-platform workflows (Fedora Linux 45 / Windows 11), Docker, CI/CD, and Rust/Bash CLI tools |
 
 ---
 
 ### Upstream Open Source Contributions
 
-31 merged PRs across 19 external repositories:
+<!-- UPSTREAM_SUMMARY:START -->31 merged PRs across 19 external repositories<!-- UPSTREAM_SUMMARY:END -->:
 
 | Repository / Ecosystem | Merged PRs | Scope |
 | :--- | :--- | :--- |
-| **[Jxck-S/dashcraft](https://github.com/Jxck-S/dashcraft/pulls?q=is%3Apr+author%3Akk376+is%3Amerged)** | 11 PRs | Report canvas authoring, XLSX/Parquet ingestion, 10M DAX optimization, vector PDF export, Natural Earth maps, locale support, `cap-std` I/O confinement |
+| **[Jxck-S/dashcraft](https://github.com/Jxck-S/dashcraft/pulls?q=is%3Apr+author%3Akk376+is%3Amerged)** | 11 PRs | Report canvas authoring, XLSX/Parquet ingestion, memory-cap & 10M DAX handling, vector PDF export, Natural Earth maps, locale support, `cap-std` I/O confinement |
 | **[ArtCraft / Craft Ecosystem](https://github.com/pulls?q=is%3Apr+author%3Akk376+is%3Amerged+org%3Astorytold)** (`storytold/*`, `UCSLabs/mailcraft`, `tangency-labs/solidcraft`) | 16 PRs across 14 repos | Features and fixes across [cadcraft](https://github.com/storytold/cadcraft/pull/1460), [craft-anything](https://github.com/storytold/craft-anything/pull/463), [deckcraft](https://github.com/storytold/deckcraft/pull/894), [designcraft](https://github.com/storytold/designcraft/pull/1229), [effectcraft](https://github.com/storytold/effectcraft/pulls?q=is%3Apr+author%3Akk376+is%3Amerged), [figcraft](https://github.com/storytold/figcraft/pull/889), [filmcraft](https://github.com/storytold/filmcraft/pull/2708), [mailcraft](https://github.com/UCSLabs/mailcraft/pull/1055), [photocraft](https://github.com/storytold/photocraft/pull/10203), [solidcraft](https://github.com/tangency-labs/solidcraft/pull/10792), [soundcraft](https://github.com/storytold/soundcraft/pulls?q=is%3Apr+author%3Akk376+is%3Amerged), [texturecraft](https://github.com/storytold/texturecraft/pull/58), [vectorcraft](https://github.com/storytold/vectorcraft/pull/5855), [wordcraft](https://github.com/storytold/wordcraft/pull/5979) |
 | **[fastfetch-cli/fastfetch](https://github.com/fastfetch-cli/fastfetch/pull/2693)** | #2693 | Linux AMD GPU `amdgpu.ids` device and revision ID padding |
 | **[h4ckf0r0day/obscura](https://github.com/h4ckf0r0day/obscura/pull/1503)** | #1503 | Cross-origin parent/child frames and named sibling exposure in JS engine |

@@ -93,6 +93,21 @@ class TestGitHubClient(unittest.TestCase):
             # 5. Yearly contributions (2025, 2026)
             (200, {"data": {"user": {"contributionsCollection": {"contributionCalendar": {"totalContributions": 300}}}}}),
             (200, {"data": {"user": {"contributionsCollection": {"contributionCalendar": {"totalContributions": 450}}}}}),
+            # 6. Upstream merged PRs search (includes excluded repos that must be filtered out)
+            (200, {
+                "data": {
+                    "search": {
+                        "pageInfo": {"hasNextPage": False, "endCursor": None},
+                        "nodes": [
+                            {"repository": {"nameWithOwner": "Jxck-S/dashcraft"}},
+                            {"repository": {"nameWithOwner": "Jxck-S/dashcraft"}},
+                            {"repository": {"nameWithOwner": "fastfetch-cli/fastfetch"}},
+                            {"repository": {"nameWithOwner": "beucismis/awesome-fetch"}},
+                            {"repository": {"nameWithOwner": "nikgapps/config"}},
+                        ],
+                    }
+                }
+            }),
         ])
 
         with tempfile.TemporaryDirectory() as tmp:
@@ -114,6 +129,8 @@ class TestGitHubClient(unittest.TestCase):
             self.assertEqual(stats.loc_added, 150)
             self.assertEqual(stats.loc_deleted, 30)
             self.assertEqual(stats.loc_net, 120)
+            self.assertEqual(stats.upstream_prs, 3)
+            self.assertEqual(stats.upstream_repos, 2)
 
             # Cache persisted on disk; verify repo name is hashed, not stored raw
             raw_cache = cache_path.read_text(encoding="utf-8")
@@ -163,6 +180,14 @@ class TestGitHubClient(unittest.TestCase):
                 }),
                 # Note: 2025 came from past-year cache, so only 2026 is queried!
                 (200, {"data": {"user": {"contributionsCollection": {"contributionCalendar": {"totalContributions": 460}}}}}),
+                (200, {
+                    "data": {
+                        "search": {
+                            "pageInfo": {"hasNextPage": False, "endCursor": None},
+                            "nodes": [{"repository": {"nameWithOwner": "Jxck-S/dashcraft"}}],
+                        }
+                    }
+                }),
             ])
             client2 = GitHubStatsClient(
                 username="kk376",
@@ -174,7 +199,9 @@ class TestGitHubClient(unittest.TestCase):
             stats2 = client2.fetch_stats()
             self.assertEqual(stats2.loc_added, 150)
             self.assertEqual(stats2.commits, 760)
-            self.assertEqual(len(transport_cached.calls), 4)
+            self.assertEqual(stats2.upstream_prs, 1)
+            self.assertEqual(stats2.upstream_repos, 1)
+            self.assertEqual(len(transport_cached.calls), 5)
 
     def test_api_error_never_leaks_token(self) -> None:
         secret = "ghp_super_secret_token_999"

@@ -130,6 +130,8 @@ class GitHubStats:
     followers: int
     loc_added: int
     loc_deleted: int
+    upstream_prs: int = 0
+    upstream_repos: int = 0
 
     @property
     def loc_net(self) -> int:

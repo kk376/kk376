@@ -123,6 +123,26 @@ query($login: String!, $from: DateTime!, $to: DateTime!) {
 }
 """
 
+_UPSTREAM_PRS_QUERY = """
+query($searchQuery: String!, $cursor: String) {
+  search(query: $searchQuery, type: ISSUE, first: 100, after: $cursor) {
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+    nodes {
+      ... on PullRequest {
+        repository {
+          nameWithOwner
+        }
+      }
+    }
+  }
+}
+"""
+
+IGNORED_UPSTREAM_REPOS = frozenset({"beucismis/awesome-fetch", "nikgapps/config"})
+
 
 class GitHubApiError(RuntimeError):
     """Sanitized GitHub API failure (never retains auth tokens)."""
@@ -292,6 +312,29 @@ class GitHubStatsClient:
             total += count
         return total
 
+    def _fetch_upstream_prs(self) -> tuple[int, int]:
+        search_query = f"is:pr author:{self.username} is:merged -user:{self.username}"
+        pr_count = 0
+        repos: set[str] = set()
+        cursor: str | None = None
+        while True:
+            data = self._query(_UPSTREAM_PRS_QUERY, {"searchQuery": search_query, "cursor": cursor})
+            search = data["search"]
+            for node in search["nodes"]:
+                repo_obj = (node or {}).get("repository")
+                if not repo_obj:
+                    continue
+                name = repo_obj["nameWithOwner"]
+                if name in IGNORED_UPSTREAM_REPOS:
+                    continue
+                pr_count += 1
+                repos.add(name)
+            page_info = search["pageInfo"]
+            if not page_info["hasNextPage"]:
+                break
+            cursor = page_info["endCursor"]
+        return pr_count, len(repos)
+
     def fetch_stats(self) -> GitHubStats:
         """Query GitHub GraphQL API and persist updated stats cache."""
         cache = self._load_cache()
@@ -334,6 +377,7 @@ class GitHubStatsClient:
         cache["repos"] = new_repos_cache
         commits = self._fetch_total_commits(created_year, cache)
         self._save_cache(cache)
+        upstream_prs, upstream_repos = self._fetch_upstream_prs()
 
         return GitHubStats(
             owned_repos=owned_repos,
@@ -343,4 +387,6 @@ class GitHubStatsClient:
             followers=followers,
             loc_added=loc_added,
             loc_deleted=loc_deleted,
+            upstream_prs=upstream_prs,
+            upstream_repos=upstream_repos,
         )
