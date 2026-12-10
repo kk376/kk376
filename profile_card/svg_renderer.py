@@ -186,7 +186,7 @@ def render_profile_svg(
         _render_split_stat_row(487, "Repos", repos_markup, repos_visible_len, "Stars", stars_num),
         _render_split_stat_row(
             507,
-            "Commits",
+            "Contributions",
             f'<tspan class="value">{commits_num}</tspan>',
             len(commits_num),
             "Followers",

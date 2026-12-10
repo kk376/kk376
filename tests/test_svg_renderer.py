@@ -101,6 +101,7 @@ class TestSvgRenderer(unittest.TestCase):
 
         # Typo guard & exclusion guard
         self.assertNotIn("Commmits", dark_svg)
+        self.assertIn("Contributions", dark_svg)
         for forbidden in ("Ryzen", "RTX", "portfolio", "Website", "\u200b", "\ufeff"):
             self.assertNotIn(forbidden, dark_svg)
 
