@@ -11,7 +11,7 @@
 <br/><br/>
 
 <a href="https://github.com/kk376">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=20&duration=3000&pause=1000&color=CBA6F7&center=true&vCenter=true&width=780&lines=Studying+Data+Analytics+%C2%B7+Python%2C+PostgreSQL%2C+Power+BI;31+Merged+Upstream+PRs+Across+19+External+Repositories;Building+kkfetch%2C+kktypr%2C+kkpdf-zed+%26+fedora-post-install" alt="Typing SVG Subtitle" />
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=20&duration=3000&pause=1000&color=CBA6F7&center=true&vCenter=true&width=780&lines=Studying+Data+Analytics+%C2%B7+Python%2C+PostgreSQL%2C+Power+BI;32+Merged+Upstream+PRs+Across+19+External+Repositories;Building+kkfetch%2C+kktypr%2C+kkpdf-zed+%26+fedora-post-install" alt="Typing SVG Subtitle" />
 </a>
 
 <br/><br/>
@@ -92,7 +92,7 @@ Thanks to [Andrew Grant (`Andrew6rant`)](https://github.com/Andrew6rant/Andrew6r
 
 ### Upstream Open Source Contributions
 
-<!-- UPSTREAM_SUMMARY:START -->31 merged PRs across 19 external repositories<!-- UPSTREAM_SUMMARY:END -->:
+<!-- UPSTREAM_SUMMARY:START -->32 merged PRs across 19 external repositories<!-- UPSTREAM_SUMMARY:END -->:
 
 | Repository / Ecosystem | Merged PRs | Scope |
 | :--- | :--- | :--- |
