@@ -49,8 +49,8 @@ class TestSvgRenderer(unittest.TestCase):
         # Required user content
         required_tokens = (
             "25 years, 9 months, 5 days",
-            "Kaman, Rajasthan, India",
-            "Studying Data Analytics",
+            "Jaipur, Rajasthan, India",
+            "Data Analytics · Python · Seeking Roles",
             "Fedora Linux 45",
             "GNOME 51.1",
             "Windows 11",
