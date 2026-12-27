@@ -15,16 +15,16 @@
 <rect x="0.5" y="0.5" width="999" height="194" rx="10" fill="#1e1e2e" stroke="#313244" stroke-width="1"/>
 <line x1="333" y1="28" x2="333" y2="167" stroke="#313244" stroke-width="1"/>
 <line x1="666" y1="28" x2="666" y2="167" stroke="#313244" stroke-width="1"/>
-<text x="166.5" y="84" class="big-num" text-anchor="middle">1,987</text>
+<text x="166.5" y="84" class="big-num" text-anchor="middle">1,988</text>
 <text x="166.5" y="116" class="col-label" text-anchor="middle">Total Contributions</text>
 <text x="166.5" y="142" class="date-cap" text-anchor="middle">Apr 17, 2018 - Present</text>
 <circle cx="500" cy="68" r="39" fill="none" stroke="#cba6f7" stroke-width="4.5"/>
 <circle cx="500" cy="29" r="13" fill="#1e1e2e"/>
 <g transform="translate(486, 15)" fill="#fab387"><path d="M12.5 23.5c-3.9 0-6.5-2.6-6.5-6.2 0-2.7 1.3-5.1 3.5-7.4.5-.5 1.3-.1 1.2.6-.1 1.1.3 2.1 1.1 2.7.1-2.9 1.6-5.7 4-7.8.5-.4 1.3 0 1.2.7-.2 1.8.6 3.5 1.9 4.8 1.5 1.6 2.1 3.4 2.1 5.5 0 4-3.1 7.1-8.5 7.1Z"/></g>
-<text x="500" y="79" class="cur-num" text-anchor="middle">150</text>
+<text x="500" y="79" class="cur-num" text-anchor="middle">151</text>
 <text x="500" y="130" class="cur-label" text-anchor="middle">Current Streak</text>
-<text x="500" y="154" class="date-cap" text-anchor="middle">Jul 30 - Dec 26</text>
-<text x="833.5" y="84" class="big-num" text-anchor="middle">150</text>
+<text x="500" y="154" class="date-cap" text-anchor="middle">Jul 30 - Dec 27</text>
+<text x="833.5" y="84" class="big-num" text-anchor="middle">151</text>
 <text x="833.5" y="116" class="col-label" text-anchor="middle">Longest Streak</text>
-<text x="833.5" y="142" class="date-cap" text-anchor="middle">Jul 30 - Dec 26</text>
+<text x="833.5" y="142" class="date-cap" text-anchor="middle">Jul 30 - Dec 27</text>
 </svg>
