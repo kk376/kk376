@@ -117,23 +117,23 @@ def render_stats_card(username: str, stats: GitHubStats, theme: ThemePalette = M
         row_parts.append(
             f'<g transform="translate(24, {y - 12})" fill="{theme.value}">{_ICONS[icon_key]}</g>'
             f'<text x="48" y="{y}" class="label">{_clean(label)}</text>'
-            f'<text x="332" y="{y}" class="value" text-anchor="end">{_clean(value)}</text>'
+            f'<text x="310" y="{y}" class="value" text-anchor="end">{_clean(value)}</text>'
         )
 
     # Expressive activity ring summarizing merged upstream contributions cleanly.
-    cx, cy, radius = 414, 108, 40
+    cx, cy, radius = 392, 108, 38
     badge_value = f"{stats.upstream_prs:,}"
     badge_caption = "Upstream PRs"
     row_parts.append(
         f'<circle cx="{cx}" cy="{cy}" r="{radius}" fill="none" stroke="{theme.surface0}" stroke-width="6"/>'
         f'<circle cx="{cx}" cy="{cy}" r="{radius}" fill="none" stroke="{theme.mauve}" stroke-width="6" '
-        f'stroke-linecap="round" stroke-dasharray="198 252" transform="rotate(-90 {cx} {cy})"/>'
+        f'stroke-linecap="round" stroke-dasharray="188 240" transform="rotate(-90 {cx} {cy})"/>'
         f'<text x="{cx}" y="{cy + 7}" class="ring-num" text-anchor="middle">{_clean(badge_value)}</text>'
-        f'<text x="{cx}" y="{cy + 58}" class="muted" text-anchor="middle">{badge_caption}</text>'
+        f'<text x="{cx}" y="{cy + 56}" class="muted" text-anchor="middle">{badge_caption}</text>'
     )
 
     extra_css = f".ring-num {{ font: 700 22px {_FONT_STACK}; fill: {theme.key}; font-variant-numeric: tabular-nums; }}\n"
-    return _card_shell(495, 195, title, "\n".join(row_parts), theme, extra_css=extra_css)
+    return _card_shell(467, 195, title, "\n".join(row_parts), theme, extra_css=extra_css)
 
 
 def render_top_langs_card(
@@ -146,12 +146,17 @@ def render_top_langs_card(
     top = [lang for lang in stats.languages if lang.size > 0][:limit]
     total_bytes = sum(lang.size for lang in top)
 
-    parts: list[str] = [f'<text x="24" y="34" class="title">{title}</text>']
+    extra_css = (
+        f".lang-title {{ font: 700 16px {_FONT_STACK}; fill: {theme.mauve}; }}\n"
+        f".lang-label {{ font: 500 11px {_FONT_STACK}; fill: {theme.text}; font-variant-numeric: tabular-nums; }}\n"
+        f".lang-pct {{ font: 500 11px {_FONT_STACK}; fill: {theme.subtext}; }}\n"
+    )
+    parts: list[str] = [f'<text x="24" y="31" class="lang-title">{title}</text>']
     if total_bytes <= 0:
-        parts.append(f'<text x="247.5" y="108" class="muted" text-anchor="middle">No language data available</text>')
-        return _card_shell(495, 195, title, "\n".join(parts), theme)
+        parts.append(f'<text x="150" y="92" class="muted" text-anchor="middle">No language data available</text>')
+        return _card_shell(300, 165, title, "\n".join(parts), theme, extra_css=extra_css)
 
-    bar_x, bar_y, bar_w, bar_h = 24, 52, 447, 9
+    bar_x, bar_y, bar_w, bar_h = 24, 48, 252, 8
     segments: list[str] = []
     cursor_x = float(bar_x)
     for idx, lang in enumerate(top):
@@ -167,7 +172,7 @@ def render_top_langs_card(
 
     parts.append(
         "<defs>"
-        f'<clipPath id="lang-bar-clip"><rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="4.5"/></clipPath>'
+        f'<clipPath id="lang-bar-clip"><rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="4"/></clipPath>'
         "</defs>"
         '<g clip-path="url(#lang-bar-clip)">\n' + "\n".join(segments) + "\n</g>"
     )
@@ -175,75 +180,75 @@ def render_top_langs_card(
     for idx, lang in enumerate(top):
         col = idx % 2
         row = idx // 2
-        x = 24 + col * 232
-        y = 88 + row * 34
+        x = 24 + col * 134
+        y = 82 + row * 28
         pct = (lang.size / total_bytes) * 100.0
         color = sanitize_hex_color(lang.color, theme.value)
-        name = lang.name if len(lang.name) <= 14 else f"{lang.name[:13]}..."
+        name = lang.name if len(lang.name) <= 11 else f"{lang.name[:10]}..."
         parts.append(
-            f'<circle cx="{x + 5}" cy="{y - 4}" r="5" fill="{color}"/>'
-            f'<text x="{x + 17}" y="{y}" class="label">{_clean(name)} <tspan class="muted">{pct:.2f}%</tspan></text>'
+            f'<circle cx="{x + 4}" cy="{y - 3.5}" r="4.5" fill="{color}"/>'
+            f'<text x="{x + 14}" y="{y}" class="lang-label">{_clean(name)} <tspan class="lang-pct">{pct:.2f}%</tspan></text>'
         )
 
-    return _card_shell(495, 195, title, "\n".join(parts), theme)
+    return _card_shell(300, 165, title, "\n".join(parts), theme, extra_css=extra_css)
 
 
 def render_streak_card(streak: StreakStats, theme: ThemePalette = MOCHA_THEME) -> str:
     """Render full-width 3-column GitHub contribution streak telemetry card."""
     title = "GitHub Contribution Streak"
     extra_css = (
-        f".big-num {{ font: 700 30px {_FONT_STACK}; fill: {theme.text}; font-variant-numeric: tabular-nums; }}\n"
-        f".cur-num {{ font: 700 32px {_FONT_STACK}; fill: {theme.text}; font-variant-numeric: tabular-nums; }}\n"
-        f".cur-label {{ font: 700 14px {_FONT_STACK}; fill: {theme.key}; }}\n"
-        f".col-label {{ font: 600 14px {_FONT_STACK}; fill: {theme.text}; }}\n"
-        f".date-cap {{ font: 500 12px {_FONT_STACK}; fill: {theme.subtext}; }}\n"
+        f".big-num {{ font: 700 28px {_FONT_STACK}; fill: {theme.text}; font-variant-numeric: tabular-nums; }}\n"
+        f".cur-num {{ font: 700 28px {_FONT_STACK}; fill: {theme.text}; font-variant-numeric: tabular-nums; }}\n"
+        f".cur-label {{ font: 700 13.5px {_FONT_STACK}; fill: {theme.key}; }}\n"
+        f".col-label {{ font: 600 13.5px {_FONT_STACK}; fill: {theme.text}; }}\n"
+        f".date-cap {{ font: 500 11px {_FONT_STACK}; fill: {theme.subtext}; }}\n"
     )
 
     parts = [
-        f'<line x1="333" y1="28" x2="333" y2="167" stroke="{theme.surface0}" stroke-width="1"/>',
-        f'<line x1="666" y1="28" x2="666" y2="167" stroke="{theme.surface0}" stroke-width="1"/>',
+        f'<line x1="165" y1="28" x2="165" y2="167" stroke="{theme.surface0}" stroke-width="1"/>',
+        f'<line x1="330" y1="28" x2="330" y2="167" stroke="{theme.surface0}" stroke-width="1"/>',
         # Column 1: Total Contributions
-        f'<text x="166.5" y="84" class="big-num" text-anchor="middle">{streak.total_contributions:,}</text>',
-        f'<text x="166.5" y="116" class="col-label" text-anchor="middle">Total Contributions</text>',
-        f'<text x="166.5" y="142" class="date-cap" text-anchor="middle">{_clean(streak.total_range)}</text>',
+        f'<text x="82.5" y="84" class="big-num" text-anchor="middle">{streak.total_contributions:,}</text>',
+        f'<text x="82.5" y="116" class="col-label" text-anchor="middle">Total Contributions</text>',
+        f'<text x="82.5" y="142" class="date-cap" text-anchor="middle">{_clean(streak.total_range)}</text>',
         # Column 2: Current Streak with ring + flame accent
-        f'<circle cx="500" cy="68" r="39" fill="none" stroke="{theme.mauve}" stroke-width="4.5"/>',
-        f'<circle cx="500" cy="29" r="13" fill="{theme.base}"/>',
-        f'<g transform="translate(486, 15)" fill="{theme.key}">{_ICONS["flame"]}</g>',
-        f'<text x="500" y="79" class="cur-num" text-anchor="middle">{streak.current_streak:,}</text>',
-        f'<text x="500" y="130" class="cur-label" text-anchor="middle">Current Streak</text>',
-        f'<text x="500" y="154" class="date-cap" text-anchor="middle">{_clean(streak.current_range)}</text>',
+        f'<circle cx="247.5" cy="68" r="36" fill="none" stroke="{theme.mauve}" stroke-width="4.5"/>',
+        f'<circle cx="247.5" cy="32" r="12" fill="{theme.base}"/>',
+        f'<g transform="translate(233.5, 18)" fill="{theme.key}">{_ICONS["flame"]}</g>',
+        f'<text x="247.5" y="78" class="cur-num" text-anchor="middle">{streak.current_streak:,}</text>',
+        f'<text x="247.5" y="130" class="cur-label" text-anchor="middle">Current Streak</text>',
+        f'<text x="247.5" y="153" class="date-cap" text-anchor="middle">{_clean(streak.current_range)}</text>',
         # Column 3: Longest Streak
-        f'<text x="833.5" y="84" class="big-num" text-anchor="middle">{streak.longest_streak:,}</text>',
-        f'<text x="833.5" y="116" class="col-label" text-anchor="middle">Longest Streak</text>',
-        f'<text x="833.5" y="142" class="date-cap" text-anchor="middle">{_clean(streak.longest_range)}</text>',
+        f'<text x="412.5" y="84" class="big-num" text-anchor="middle">{streak.longest_streak:,}</text>',
+        f'<text x="412.5" y="116" class="col-label" text-anchor="middle">Longest Streak</text>',
+        f'<text x="412.5" y="142" class="date-cap" text-anchor="middle">{_clean(streak.longest_range)}</text>',
     ]
-    return _card_shell(1000, 195, title, "\n".join(parts), theme, extra_css=extra_css)
+    return _card_shell(495, 195, title, "\n".join(parts), theme, extra_css=extra_css)
 
 
 def render_repo_pin_card(repo: PinnedRepo, theme: ThemePalette = MOCHA_THEME) -> str:
-    """Render a compact pinned repository summary card."""
+    """Render a compact pinned repository summary card matching github-readme-stats 400px geometry."""
     title = f"{repo.owner}/{repo.name}"
-    desc_lines = _wrap_lines(repo.description, width=60, max_lines=3)
+    desc_lines = _wrap_lines(repo.description, width=56, max_lines=3)
     extra_css = (
-        f".repo-title {{ font: 700 15.5px {_FONT_STACK}; fill: {theme.mauve}; }}\n"
-        f".pill-text {{ font: 600 11px {_FONT_STACK}; fill: {theme.subtext}; }}\n"
-        f".desc {{ font: 400 12.5px {_FONT_STACK}; fill: {theme.subtext}; }}\n"
+        f".repo-title {{ font: 700 15px {_FONT_STACK}; fill: {theme.mauve}; }}\n"
+        f".pill-text {{ font: 600 10.5px {_FONT_STACK}; fill: {theme.subtext}; }}\n"
+        f".desc {{ font: 400 12px {_FONT_STACK}; fill: {theme.subtext}; }}\n"
         f".meta {{ font: 500 12px {_FONT_STACK}; fill: {theme.text}; font-variant-numeric: tabular-nums; }}\n"
     )
 
     parts = [
         f'<g transform="translate(22, 22)" fill="{theme.value}">{_ICONS["repo"]}</g>',
-        f'<text x="45" y="35" class="repo-title">{_clean(repo.name)}</text>',
-        f'<rect x="423" y="19" width="50" height="20" rx="10" fill="none" stroke="{theme.surface0}" stroke-width="1"/>',
-        f'<text x="448" y="33" class="pill-text" text-anchor="middle">Public</text>',
+        f'<text x="44" y="34" class="repo-title">{_clean(repo.name)}</text>',
+        f'<rect x="330" y="19" width="48" height="20" rx="10" fill="none" stroke="{theme.surface0}" stroke-width="1"/>',
+        f'<text x="354" y="33" class="pill-text" text-anchor="middle">Public</text>',
     ]
 
     for idx, line in enumerate(desc_lines):
         parts.append(f'<text x="22" y="{61 + idx * 19}" class="desc">{_clean(line)}</text>')
 
     meta_x = 22
-    meta_y = 127
+    meta_y = 131
     if repo.language:
         lang_color = sanitize_hex_color(repo.language_color, theme.value)
         parts.append(
@@ -266,4 +271,4 @@ def render_repo_pin_card(repo: PinnedRepo, theme: ThemePalette = MOCHA_THEME) ->
             f'<text x="{meta_x + 20}" y="{meta_y}" class="meta">{_clean(forks_txt)}</text>'
         )
 
-    return _card_shell(495, 145, title, "\n".join(parts), theme, extra_css=extra_css)
+    return _card_shell(400, 150, title, "\n".join(parts), theme, extra_css=extra_css)

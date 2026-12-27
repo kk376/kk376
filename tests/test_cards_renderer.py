@@ -36,6 +36,7 @@ class TestCardsRenderer(unittest.TestCase):
         svg = render_stats_card("kk376", stats, MOCHA_THEME)
         root = ET.fromstring(svg)
         self.assertTrue(root.tag.endswith("svg"))
+        self.assertEqual((root.attrib["width"], root.attrib["height"]), ("467", "195"))
         for token in ("72", "1,987", "91", "3", "37", "#1e1e2e", "#cba6f7"):
             self.assertIn(token, svg)
 
@@ -51,7 +52,8 @@ class TestCardsRenderer(unittest.TestCase):
         )
         stats = GitHubStats(1, 1, 1, 1, 1, 1, 1, languages=langs)
         svg = render_top_langs_card(stats, MOCHA_THEME)
-        ET.fromstring(svg)
+        root = ET.fromstring(svg)
+        self.assertEqual((root.attrib["width"], root.attrib["height"]), ("300", "165"))
         for token in ("Rust", "60.00%", "Python", "20.00%", "HTML"):
             self.assertIn(token, svg)
         self.assertNotIn("Makefile", svg)
@@ -91,7 +93,8 @@ class TestCardsRenderer(unittest.TestCase):
         self.assertEqual(streak_cross.current_range, "Dec 30, 2026 - Jan 2, 2027")
 
         svg = render_streak_card(streak, MOCHA_THEME)
-        ET.fromstring(svg)
+        root = ET.fromstring(svg)
+        self.assertEqual((root.attrib["width"], root.attrib["height"]), ("495", "195"))
         for token in ("500", "7", "Dec 20 - Dec 26", "Apr 17, 2018 - Present"):
             self.assertIn(token, svg)
 
@@ -111,7 +114,8 @@ class TestCardsRenderer(unittest.TestCase):
             language_color="#dea584",
         )
         svg = render_repo_pin_card(repo, MOCHA_THEME)
-        ET.fromstring(svg)
+        root = ET.fromstring(svg)
+        self.assertEqual((root.attrib["width"], root.attrib["height"]), ("400", "150"))
         self.assertIn("Fast &lt;CLI&gt; &amp;", svg)
         self.assertIn("Rust", svg)
         self.assertIn("#dea584", svg)
