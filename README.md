@@ -113,11 +113,11 @@ Thanks to [Andrew Grant (`Andrew6rant`)](https://github.com/Andrew6rant/Andrew6r
 ### Featured Engineering Projects
 
 <div align="center">
-  <a href="https://github.com/kk376/kkfetch"><img src="https://github-readme-stats.vercel.app/api/pin/?username=kk376&repo=kkfetch&theme=catppuccin_mocha&bg_color=1e1e2e&title_color=cba6f7&text_color=cdd6f4&icon_color=89b4fa&border_color=313244" width="49%" alt="kkfetch repository" /></a>
-  <a href="https://github.com/kk376/kktypr"><img src="https://github-readme-stats.vercel.app/api/pin/?username=kk376&repo=kktypr&theme=catppuccin_mocha&bg_color=1e1e2e&title_color=cba6f7&text_color=cdd6f4&icon_color=89b4fa&border_color=313244" width="49%" alt="kktypr repository" /></a>
+  <a href="https://github.com/kk376/kkfetch"><img src="assets/cards/pin-kkfetch.svg" width="49%" alt="kkfetch repository" /></a>
+  <a href="https://github.com/kk376/kktypr"><img src="assets/cards/pin-kktypr.svg" width="49%" alt="kktypr repository" /></a>
   <br/>
-  <a href="https://github.com/kk376/kkpdf-zed"><img src="https://github-readme-stats.vercel.app/api/pin/?username=kk376&repo=kkpdf-zed&theme=catppuccin_mocha&bg_color=1e1e2e&title_color=cba6f7&text_color=cdd6f4&icon_color=89b4fa&border_color=313244" width="49%" alt="kkpdf-zed repository" /></a>
-  <a href="https://github.com/kk376/fedora-post-install"><img src="https://github-readme-stats.vercel.app/api/pin/?username=kk376&repo=fedora-post-install&theme=catppuccin_mocha&bg_color=1e1e2e&title_color=cba6f7&text_color=cdd6f4&icon_color=89b4fa&border_color=313244" width="49%" alt="fedora-post-install repository" /></a>
+  <a href="https://github.com/kk376/kkpdf-zed"><img src="assets/cards/pin-kkpdf-zed.svg" width="49%" alt="kkpdf-zed repository" /></a>
+  <a href="https://github.com/kk376/fedora-post-install"><img src="assets/cards/pin-fedora-post-install.svg" width="49%" alt="fedora-post-install repository" /></a>
 </div>
 
 <br/>
@@ -170,12 +170,12 @@ Thanks to [Andrew Grant (`Andrew6rant`)](https://github.com/Andrew6rant/Andrew6r
 ### Activity & Contribution Telemetry
 
 <div align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=kk376&show_icons=true&hide=commits&theme=catppuccin_mocha&hide_border=false&border_color=313244&border_radius=10&title_color=cba6f7&icon_color=89b4fa&text_color=cdd6f4&bg_color=1e1e2e" alt="Kushagra's GitHub Stats" width="49%" />
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=kk376&layout=compact&theme=catppuccin_mocha&hide_border=false&border_color=313244&border_radius=10&title_color=cba6f7&text_color=cdd6f4&bg_color=1e1e2e" alt="Top Languages" width="49%" />
+  <img src="assets/cards/stats.svg" alt="Kushagra's GitHub Stats" width="49%" />
+  <img src="assets/cards/top-langs.svg" alt="Top Languages" width="49%" />
 </div>
 
 <div align="center">
-  <img src="https://streak-stats.demolab.com/?user=kk376&theme=catppuccin_mocha&hide_border=false&border_radius=10&border=313244&stroke=cba6f7&background=1e1e2e&ring=cba6f7&fire=fab387&currStreakNum=cdd6f4&sideNums=cdd6f4&sideLabels=a6adc8&dates=6c7086" alt="GitHub Streak" width="99%" />
+  <img src="assets/cards/streak.svg" alt="GitHub Streak" width="99%" />
 </div>
 
 <div align="center">

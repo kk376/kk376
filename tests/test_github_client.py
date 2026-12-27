@@ -218,6 +218,118 @@ class TestGitHubClient(unittest.TestCase):
                 client.fetch_stats()
             self.assertNotIn(secret, str(ctx.exception))
 
+    def test_collects_public_languages_pins_prs_issues_and_upgrades_legacy_year_cache(self) -> None:
+        transport = FakeTransport([
+            (200, {
+                "data": {
+                    "user": {
+                        "id": "USER_1",
+                        "createdAt": "2025-04-17T00:00:00Z",
+                        "followers": {"totalCount": 5},
+                        "pullRequests": {"totalCount": 91},
+                        "issues": {"totalCount": 3},
+                        "repositoriesContributedTo": {"totalCount": 37},
+                    }
+                }
+            }),
+            (200, {
+                "data": {
+                    "user": {
+                        "repositories": {
+                            "totalCount": 3,
+                            "pageInfo": {"hasNextPage": False, "endCursor": None},
+                            "nodes": [
+                                {
+                                    "name": "kkfetch",
+                                    "nameWithOwner": "kk376/kkfetch",
+                                    "isPrivate": False,
+                                    "description": "Fast fetch tool",
+                                    "stargazerCount": 5,
+                                    "forkCount": 2,
+                                    "primaryLanguage": {"name": "Rust", "color": "#dea584"},
+                                    "languages": {"edges": [{"size": 1000, "node": {"name": "Rust", "color": "#dea584"}}]},
+                                },
+                                {
+                                    "name": "portfolio",
+                                    "nameWithOwner": "kk376/portfolio",
+                                    "isPrivate": True,
+                                    "description": "Private site",
+                                    "stargazerCount": 0,
+                                    "forkCount": 0,
+                                    "primaryLanguage": {"name": "TypeScript", "color": "#3178c6"},
+                                    "languages": {"edges": [{"size": 999999, "node": {"name": "TypeScript", "color": "#3178c6"}}]},
+                                },
+                            ],
+                        }
+                    }
+                }
+            }),
+            (200, {
+                "data": {
+                    "user": {
+                        "repositories": {
+                            "pageInfo": {"hasNextPage": False, "endCursor": None},
+                            "nodes": [],
+                        }
+                    }
+                }
+            }),
+            # Legacy integer cache entry for 2025 triggers upgrade fetch for active_dates
+            (200, {
+                "data": {
+                    "user": {
+                        "contributionsCollection": {
+                            "contributionCalendar": {
+                                "totalContributions": 2,
+                                "weeks": [{"contributionDays": [{"date": "2025-12-31", "contributionCount": 2}]}],
+                            }
+                        }
+                    }
+                }
+            }),
+            (200, {
+                "data": {
+                    "user": {
+                        "contributionsCollection": {
+                            "contributionCalendar": {
+                                "totalContributions": 3,
+                                "weeks": [{"contributionDays": [{"date": "2026-01-01", "contributionCount": 3}]}],
+                            }
+                        }
+                    }
+                }
+            }),
+            (200, {"data": {"search": {"pageInfo": {"hasNextPage": False, "endCursor": None}, "nodes": []}}}),
+        ])
+
+        with tempfile.TemporaryDirectory() as tmp:
+            cache_path = Path(tmp) / "stats_cache.json"
+            # Legacy integer format for 2025
+            cache_path.write_text(json.dumps({"years": {"2025": 2}, "repos": {}}), encoding="utf-8")
+            client = GitHubStatsClient(
+                username="kk376",
+                token="ghp_test",
+                cache_path=cache_path,
+                transport=transport,
+                today=datetime.date(2026, 1, 2),
+                pinned_names=("kkfetch", "portfolio"),
+            )
+            stats = client.fetch_stats()
+
+            self.assertEqual(stats.total_prs, 91)
+            self.assertEqual(stats.total_issues, 3)
+            # Private repo languages & pins excluded cleanly
+            self.assertEqual([lang.name for lang in stats.languages], ["Rust"])
+            self.assertEqual([pin.name for pin in stats.pinned_repos], ["kkfetch"])
+            self.assertEqual(stats.pinned_repos[0].forks, 2)
+            # Streak spans 2025-12-31 -> 2026-01-01 across legacy year upgrade
+            self.assertIsNotNone(stats.streak)
+            assert stats.streak is not None
+            self.assertEqual(stats.streak.current_streak, 2)
+            self.assertEqual(stats.streak.current_range, "Dec 31, 2025 - Jan 1, 2026")
+            persisted = json.loads(cache_path.read_text(encoding="utf-8"))
+            self.assertEqual(persisted["years"]["2025"]["active_dates"], ["2025-12-31"])
+
 
 if __name__ == "__main__":
     unittest.main()

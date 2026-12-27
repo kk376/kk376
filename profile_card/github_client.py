@@ -11,7 +11,13 @@ import urllib.request
 from collections.abc import Callable
 from pathlib import Path
 
-from profile_card.config import GitHubStats
+from profile_card.config import (
+    DEFAULT_PROFILE,
+    GitHubStats,
+    LanguageStat,
+    PinnedRepo,
+    compute_streak_stats,
+)
 
 GraphQLTransport = Callable[[str, dict, dict], tuple[int, dict]]
 
@@ -23,6 +29,12 @@ query($login: String!) {
     id
     createdAt
     followers {
+      totalCount
+    }
+    pullRequests {
+      totalCount
+    }
+    issues {
       totalCount
     }
     repositoriesContributedTo(contributionTypes: [COMMIT, PULL_REQUEST, REPOSITORY]) {
@@ -42,8 +54,25 @@ query($login: String!, $cursor: String) {
         endCursor
       }
       nodes {
+        name
         nameWithOwner
+        isPrivate
+        description
         stargazerCount
+        forkCount
+        primaryLanguage {
+          name
+          color
+        }
+        languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
+          edges {
+            size
+            node {
+              name
+              color
+            }
+          }
+        }
         defaultBranchRef {
           target {
             ... on Commit {
@@ -117,6 +146,12 @@ query($login: String!, $from: DateTime!, $to: DateTime!) {
     contributionsCollection(from: $from, to: $to) {
       contributionCalendar {
         totalContributions
+        weeks {
+          contributionDays {
+            date
+            contributionCount
+          }
+        }
       }
     }
   }
@@ -203,6 +238,7 @@ class GitHubStatsClient:
         cache_path: Path,
         transport: GraphQLTransport | None = None,
         today: datetime.date | None = None,
+        pinned_names: tuple[str, ...] = DEFAULT_PROFILE.projects,
     ) -> None:
         if not token:
             raise ValueError("A GitHub token is required to query GraphQL stats")
@@ -210,7 +246,8 @@ class GitHubStatsClient:
         self._token = token
         self.cache_path = cache_path
         self._transport = transport or default_graphql_transport
-        self._today = today or datetime.date.today()
+        self._today = today or datetime.datetime.now(datetime.timezone.utc).date()
+        self._pinned_names = pinned_names
 
     def _query(self, query: str, variables: dict) -> dict:
         headers = {"Authorization": f"bearer {self._token}"}
@@ -236,21 +273,59 @@ class GitHubStatsClient:
         self.cache_path.parent.mkdir(parents=True, exist_ok=True)
         self.cache_path.write_text(json.dumps(cache, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
-    def _fetch_owned_repos(self) -> tuple[int, int]:
+    def _fetch_owned_repos(
+        self,
+    ) -> tuple[int, int, tuple[LanguageStat, ...], tuple[PinnedRepo, ...]]:
         total_count = 0
         total_stars = 0
+        lang_totals: dict[str, list[object]] = {}
+        pins_by_name: dict[str, PinnedRepo] = {}
+        pinned_set = set(self._pinned_names)
         cursor: str | None = None
         while True:
             data = self._query(_OWNED_REPOS_QUERY, {"login": self.username, "cursor": cursor})
             repos = data["user"]["repositories"]
             total_count = int(repos["totalCount"])
             for node in repos["nodes"]:
-                total_stars += int(node["stargazerCount"])
+                stars = int(node["stargazerCount"])
+                total_stars += stars
+                if node.get("isPrivate", False):
+                    continue
+
+                for edge in (node.get("languages") or {}).get("edges", []):
+                    size = int(edge.get("size", 0))
+                    lang_node = edge.get("node") or {}
+                    lang_name = lang_node.get("name")
+                    if size > 0 and lang_name:
+                        color = lang_node.get("color") or "#89b4fa"
+                        if lang_name in lang_totals:
+                            lang_totals[lang_name][0] = int(lang_totals[lang_name][0]) + size
+                        else:
+                            lang_totals[lang_name] = [size, color]
+
+                repo_name = node.get("name") or node.get("nameWithOwner", "").split("/", 1)[-1]
+                if repo_name in pinned_set:
+                    primary = node.get("primaryLanguage") or {}
+                    pins_by_name[repo_name] = PinnedRepo(
+                        owner=self.username,
+                        name=repo_name,
+                        description=str(node.get("description") or ""),
+                        stars=stars,
+                        forks=int(node.get("forkCount", 0)),
+                        language=primary.get("name"),
+                        language_color=primary.get("color"),
+                    )
             page_info = repos["pageInfo"]
             if not page_info["hasNextPage"]:
                 break
             cursor = page_info["endCursor"]
-        return total_count, total_stars
+
+        languages = tuple(
+            LanguageStat(name=name, color=str(pair[1]), size=int(pair[0]))
+            for name, pair in sorted(lang_totals.items(), key=lambda item: (-int(item[1][0]), item[0]))
+        )
+        pinned = tuple(pins_by_name[name] for name in self._pinned_names if name in pins_by_name)
+        return total_count, total_stars, languages, pinned
 
     def _fetch_accessible_repos(self) -> list[tuple[str, int]]:
         collected: list[tuple[str, int]] = []
@@ -290,14 +365,23 @@ class GitHubStatsClient:
             cursor = page_info["endCursor"]
         return additions, deletions
 
-    def _fetch_total_commits(self, created_year: int, cache: dict) -> int:
-        years_cache: dict[str, int] = cache["years"]
+    def _fetch_yearly_contributions(
+        self,
+        created_year: int,
+        cache: dict,
+    ) -> tuple[int, set[datetime.date]]:
+        years_cache: dict[str, object] = cache["years"]
         total = 0
+        active_dates: set[datetime.date] = set()
         for year in range(created_year, self._today.year + 1):
             key = str(year)
-            if year < self._today.year and key in years_cache:
-                total += int(years_cache[key])
+            cached = years_cache.get(key)
+            if year < self._today.year and isinstance(cached, dict) and "active_dates" in cached:
+                total += int(cached["total"])
+                for raw_date in cached["active_dates"]:
+                    active_dates.add(datetime.date.fromisoformat(str(raw_date)))
                 continue
+
             data = self._query(
                 _YEAR_CONTRIBS_QUERY,
                 {
@@ -306,11 +390,19 @@ class GitHubStatsClient:
                     "to": f"{year}-12-31T23:59:59Z",
                 },
             )
-            count = int(data["user"]["contributionsCollection"]["contributionCalendar"]["totalContributions"])
+            cal = data["user"]["contributionsCollection"]["contributionCalendar"]
+            count = int(cal["totalContributions"])
+            year_dates: list[str] = []
+            for week in cal.get("weeks", []):
+                for day in week.get("contributionDays", []):
+                    if int(day.get("contributionCount", 0)) > 0:
+                        date_str = str(day["date"])
+                        year_dates.append(date_str)
+                        active_dates.add(datetime.date.fromisoformat(date_str))
             if year < self._today.year:
-                years_cache[key] = count
+                years_cache[key] = {"total": count, "active_dates": sorted(year_dates)}
             total += count
-        return total
+        return total, active_dates
 
     def _fetch_upstream_prs(self) -> tuple[int, int]:
         search_query = f"is:pr author:{self.username} is:merged -user:{self.username}"
@@ -340,11 +432,14 @@ class GitHubStatsClient:
         cache = self._load_cache()
         meta = self._query(_USER_META_QUERY, {"login": self.username})["user"]
         author_id = meta["id"]
-        created_year = int(meta["createdAt"][:4])
+        created_at = datetime.date.fromisoformat(meta["createdAt"][:10])
+        created_year = created_at.year
         followers = int(meta["followers"]["totalCount"])
+        total_prs = int((meta.get("pullRequests") or {}).get("totalCount", 0))
+        total_issues = int((meta.get("issues") or {}).get("totalCount", 0))
         contributed_repos = int(meta["repositoriesContributedTo"]["totalCount"])
 
-        owned_repos, stars = self._fetch_owned_repos()
+        owned_repos, stars, languages, pinned_repos = self._fetch_owned_repos()
         accessible = self._fetch_accessible_repos()
 
         new_repos_cache: dict[str, dict[str, int]] = {}
@@ -375,9 +470,10 @@ class GitHubStatsClient:
                 self._save_cache(cache)
 
         cache["repos"] = new_repos_cache
-        commits = self._fetch_total_commits(created_year, cache)
+        commits, active_dates = self._fetch_yearly_contributions(created_year, cache)
         self._save_cache(cache)
         upstream_prs, upstream_repos = self._fetch_upstream_prs()
+        streak = compute_streak_stats(active_dates, commits, created_at, self._today)
 
         return GitHubStats(
             owned_repos=owned_repos,
@@ -389,4 +485,9 @@ class GitHubStatsClient:
             loc_deleted=loc_deleted,
             upstream_prs=upstream_prs,
             upstream_repos=upstream_repos,
+            total_prs=total_prs,
+            total_issues=total_issues,
+            languages=languages,
+            streak=streak,
+            pinned_repos=pinned_repos,
         )

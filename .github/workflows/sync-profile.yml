@@ -2,7 +2,7 @@ name: Sync Profile Card
 
 on:
   schedule:
-    - cron: "0 4 * * *"
+    - cron: "0 4,16 * * *"
   workflow_dispatch:
   push:
     branches:
@@ -20,10 +20,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
@@ -38,12 +38,12 @@ jobs:
 
       - name: Commit updated profile cards
         run: |
-          if git diff --quiet -- dark_mode.svg light_mode.svg cache/stats_cache.json README.md; then
+          if git diff --quiet -- dark_mode.svg light_mode.svg assets/cards cache/stats_cache.json README.md; then
             echo "No profile card changes to commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add dark_mode.svg light_mode.svg cache/stats_cache.json README.md
+          git add dark_mode.svg light_mode.svg assets/cards cache/stats_cache.json README.md
           git commit -m "chore(profile): sync stats and uptime"
           git push

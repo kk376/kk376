@@ -3,23 +3,21 @@
 from __future__ import annotations
 
 import datetime
-import re
-from xml.sax.saxutils import escape
 
 from profile_card.ascii_portrait import PortraitArt
-from profile_card.config import GitHubStats, ProfileInfo, ThemePalette, compute_uptime
-
-_ZERO_WIDTH_RE = re.compile(r"[\u200b\u200c\u200d\ufeff\u00ad\u2060\u202a-\u202e]")
+from profile_card.config import (
+    GitHubStats,
+    ProfileInfo,
+    ThemePalette,
+    compute_uptime,
+    sanitize_svg_text as _clean_text,
+)
 
 CARD_WIDTH = 1076
 CARD_HEIGHT = 568
 RIGHT_COL_X = 404
 PORTRAIT_X = 22
 TARGET_COLS = 76
-
-
-def _clean_text(value: str) -> str:
-    return escape(_ZERO_WIDTH_RE.sub("", value))
 
 
 def format_dotted_row(key: str, value: str, target_cols: int = TARGET_COLS) -> tuple[str, str, str]:

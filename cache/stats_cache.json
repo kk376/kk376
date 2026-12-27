@@ -32,7 +32,7 @@
     },
     "21f7dd4ace6ef91328b69f086c9852e3d5e4308f21766184641245f98cf28b91": {
       "additions": 3855,
-      "commits": 34,
+      "commits": 35,
       "deletions": 360
     },
     "247c3e888af227b5e79fd8ca9f76a5a2e443261dd737f4d0cb8ca1c17403419c": {
@@ -207,13 +207,41 @@
     }
   },
   "years": {
-    "2018": 1,
-    "2019": 0,
-    "2020": 0,
-    "2021": 0,
-    "2022": 0,
-    "2023": 0,
-    "2024": 2,
-    "2025": 0
+    "2018": {
+      "active_dates": [
+        "2018-04-17"
+      ],
+      "total": 1
+    },
+    "2019": {
+      "active_dates": [],
+      "total": 0
+    },
+    "2020": {
+      "active_dates": [],
+      "total": 0
+    },
+    "2021": {
+      "active_dates": [],
+      "total": 0
+    },
+    "2022": {
+      "active_dates": [],
+      "total": 0
+    },
+    "2023": {
+      "active_dates": [],
+      "total": 0
+    },
+    "2024": {
+      "active_dates": [
+        "2024-01-09"
+      ],
+      "total": 2
+    },
+    "2025": {
+      "active_dates": [],
+      "total": 0
+    }
   }
 }

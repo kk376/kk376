@@ -4,7 +4,24 @@ from __future__ import annotations
 
 import calendar
 import datetime
+import re
 from dataclasses import dataclass, replace
+from xml.sax.saxutils import escape
+
+_ZERO_WIDTH_RE = re.compile(r"[\u200b\u200c\u200d\ufeff\u00ad\u2060\u202a-\u202e]")
+_HEX_COLOR_RE = re.compile(r"^#[0-9a-fA-F]{6}$")
+
+
+def sanitize_svg_text(value: str) -> str:
+    """Strip invisible bidi/zero-width artifacts and escape XML characters."""
+    return escape(_ZERO_WIDTH_RE.sub("", value))
+
+
+def sanitize_hex_color(value: str | None, fallback: str) -> str:
+    """Return a validated #RRGGBB hex color or the safe fallback."""
+    if value and _HEX_COLOR_RE.match(value):
+        return value
+    return fallback
 
 
 @dataclass(frozen=True)
@@ -120,8 +137,42 @@ DEFAULT_PROFILE = ProfileInfo(
 
 
 @dataclass(frozen=True)
+class LanguageStat:
+    """Aggregated language byte share from public non-fork repositories."""
+
+    name: str
+    color: str
+    size: int
+
+
+@dataclass(frozen=True)
+class StreakStats:
+    """GitHub contribution streak metrics formatted for card rendering."""
+
+    total_contributions: int
+    total_range: str
+    current_streak: int
+    current_range: str
+    longest_streak: int
+    longest_range: str
+
+
+@dataclass(frozen=True)
+class PinnedRepo:
+    """Repository metadata shown in self-rendered pin cards."""
+
+    owner: str
+    name: str
+    description: str
+    stars: int
+    forks: int
+    language: str | None = None
+    language_color: str | None = None
+
+
+@dataclass(frozen=True)
 class GitHubStats:
-    """Aggregated GitHub metrics shown in the card footer."""
+    """Aggregated GitHub metrics shown in the card footer and telemetry cards."""
 
     owned_repos: int
     contributed_repos: int
@@ -132,6 +183,11 @@ class GitHubStats:
     loc_deleted: int
     upstream_prs: int = 0
     upstream_repos: int = 0
+    total_prs: int = 0
+    total_issues: int = 0
+    languages: tuple[LanguageStat, ...] = ()
+    streak: StreakStats | None = None
+    pinned_repos: tuple[PinnedRepo, ...] = ()
 
     @property
     def loc_net(self) -> int:
@@ -168,3 +224,72 @@ def compute_uptime(birth_date: datetime.date, today: datetime.date | None = None
     if months == 0 and days == 0:
         return f"{parts} 🎂"
     return parts
+
+
+def _format_card_date(value: datetime.date, include_year: bool) -> str:
+    if include_year:
+        return f"{value:%b} {value.day}, {value.year}"
+    return f"{value:%b} {value.day}"
+
+
+def _format_date_span(start: datetime.date, end: datetime.date, today: datetime.date) -> str:
+    if start == end:
+        return _format_card_date(start, include_year=(start.year != today.year))
+    include_year = start.year != end.year or end.year != today.year
+    return f"{_format_card_date(start, include_year)} - {_format_card_date(end, include_year)}"
+
+
+def compute_streak_stats(
+    active_dates: set[datetime.date],
+    total_contributions: int,
+    created_at: datetime.date,
+    today: datetime.date | None = None,
+) -> StreakStats:
+    """Compute current and longest daily contribution streaks across year boundaries."""
+    current = today or datetime.date.today()
+    total_range = f"{_format_card_date(created_at, include_year=True)} - Present"
+
+    yesterday = current - datetime.timedelta(days=1)
+    anchor = current if current in active_dates else (yesterday if yesterday in active_dates else None)
+    current_streak = 0
+    current_range = "No active streak"
+    if anchor is not None:
+        start = anchor
+        while (start - datetime.timedelta(days=1)) in active_dates:
+            start -= datetime.timedelta(days=1)
+        current_streak = (anchor - start).days + 1
+        current_range = _format_date_span(start, anchor, current)
+
+    longest_streak = 0
+    longest_start: datetime.date | None = None
+    longest_end: datetime.date | None = None
+    run_start: datetime.date | None = None
+    prev_day: datetime.date | None = None
+    for day in sorted(active_dates):
+        if prev_day is not None and (day - prev_day).days == 1:
+            run_prev = day
+        else:
+            run_start = day
+            run_prev = day
+        prev_day = run_prev
+        assert run_start is not None
+        run_len = (run_prev - run_start).days + 1
+        if run_len >= longest_streak:
+            longest_streak = run_len
+            longest_start = run_start
+            longest_end = run_prev
+
+    longest_range = (
+        _format_date_span(longest_start, longest_end, current)
+        if longest_start is not None and longest_end is not None
+        else "—"
+    )
+
+    return StreakStats(
+        total_contributions=total_contributions,
+        total_range=total_range,
+        current_streak=current_streak,
+        current_range=current_range,
+        longest_streak=longest_streak,
+        longest_range=longest_range,
+    )

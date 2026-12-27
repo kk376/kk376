@@ -8,30 +8,56 @@ import sys
 from pathlib import Path
 
 from profile_card.ascii_portrait import generate_portrait_from_image, load_portrait, save_portrait
-from profile_card.config import DEFAULT_PROFILE, GitHubStats, LATTE_THEME, MOCHA_THEME
+from profile_card.cards_renderer import (
+    render_repo_pin_card,
+    render_stats_card,
+    render_streak_card,
+    render_top_langs_card,
+)
+from profile_card.config import (
+    DEFAULT_PROFILE,
+    GitHubStats,
+    LATTE_THEME,
+    MOCHA_THEME,
+    StreakStats,
+)
 from profile_card.github_client import GitHubStatsClient
 from profile_card.readme_sync import sync_readme_file
 from profile_card.svg_renderer import render_profile_svg
 
 DEFAULT_PORTRAIT_PATH = Path("assets/portrait.json")
 DEFAULT_CACHE_PATH = Path("cache/stats_cache.json")
+DEFAULT_CARDS_DIR = Path("assets/cards")
 DEFAULT_STATS_SNAPSHOT = GitHubStats(
     owned_repos=18,
-    contributed_repos=20,
-    stars=65,
-    commits=1922,
+    contributed_repos=37,
+    stars=72,
+    commits=1987,
     followers=5,
     loc_added=0,
     loc_deleted=0,
+    streak=StreakStats(1987, "Apr 17, 2018 - Present", 0, "No active streak", 0, "—"),
 )
 
 
-def _write_svgs(root: Path, stats: GitHubStats, portrait_path: Path) -> None:
+def _write_svgs(root: Path, stats: GitHubStats, portrait_path: Path, username: str = DEFAULT_PROFILE.username) -> None:
     portrait = load_portrait(portrait_path)
     dark_svg = render_profile_svg(DEFAULT_PROFILE, stats, portrait, MOCHA_THEME)
     light_svg = render_profile_svg(DEFAULT_PROFILE, stats, portrait, LATTE_THEME)
     (root / "dark_mode.svg").write_text(dark_svg, encoding="utf-8")
     (root / "light_mode.svg").write_text(light_svg, encoding="utf-8")
+
+    cards_dir = root / DEFAULT_CARDS_DIR
+    cards_dir.mkdir(parents=True, exist_ok=True)
+    (cards_dir / "stats.svg").write_text(render_stats_card(username, stats, MOCHA_THEME), encoding="utf-8")
+    (cards_dir / "top-langs.svg").write_text(render_top_langs_card(stats, MOCHA_THEME), encoding="utf-8")
+    streak = stats.streak or StreakStats(stats.commits, "All Time", 0, "No active streak", 0, "—")
+    (cards_dir / "streak.svg").write_text(render_streak_card(streak, MOCHA_THEME), encoding="utf-8")
+    for repo in stats.pinned_repos:
+        (cards_dir / f"pin-{repo.name}.svg").write_text(
+            render_repo_pin_card(repo, MOCHA_THEME),
+            encoding="utf-8",
+        )
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -64,7 +90,7 @@ def main(argv: list[str] | None = None) -> int:
         username = os.environ.get("USER_NAME") or DEFAULT_PROFILE.username
         client = GitHubStatsClient(username=username, token=token, cache_path=args.cache)
         stats = client.fetch_stats()
-        _write_svgs(args.root, stats, args.portrait)
+        _write_svgs(args.root, stats, args.portrait, username=username)
         sync_readme_file(args.root / "README.md", stats.upstream_prs, stats.upstream_repos)
         print(
             f"Synced @{username}: repos={stats.owned_repos} ({stats.contributed_repos} contrib), "
