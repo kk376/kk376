@@ -13,17 +13,17 @@
 <rect x="0.5" y="0.5" width="299" height="164" rx="10" fill="#1e1e2e" stroke="#313244" stroke-width="1"/>
 <text x="24" y="31" class="lang-title">Most Used Languages</text>
 <defs><clipPath id="lang-bar-clip"><rect x="24" y="48" width="252" height="8" rx="4"/></clipPath></defs><g clip-path="url(#lang-bar-clip)">
-<rect x="24.00" y="48" width="151.17" height="8" fill="#dea584"/>
-<rect x="175.17" y="48" width="46.88" height="8" fill="#3572A5"/>
-<rect x="222.04" y="48" width="45.68" height="8" fill="#89e051"/>
-<rect x="267.72" y="48" width="3.21" height="8" fill="#663399"/>
-<rect x="270.93" y="48" width="2.99" height="8" fill="#000080"/>
-<rect x="273.92" y="48" width="2.08" height="8" fill="#e34c26"/>
+<rect x="24.00" y="48" width="148.64" height="8" fill="#dea584"/>
+<rect x="172.64" y="48" width="50.31" height="8" fill="#3572A5"/>
+<rect x="222.95" y="48" width="44.91" height="8" fill="#89e051"/>
+<rect x="267.86" y="48" width="3.16" height="8" fill="#663399"/>
+<rect x="271.01" y="48" width="2.94" height="8" fill="#000080"/>
+<rect x="273.95" y="48" width="2.05" height="8" fill="#e34c26"/>
 </g>
-<circle cx="28" cy="78.5" r="4.5" fill="#dea584"/><text x="38" y="82" class="lang-label">Rust <tspan class="lang-pct">59.99%</tspan></text>
-<circle cx="162" cy="78.5" r="4.5" fill="#3572A5"/><text x="172" y="82" class="lang-label">Python <tspan class="lang-pct">18.60%</tspan></text>
-<circle cx="28" cy="106.5" r="4.5" fill="#89e051"/><text x="38" y="110" class="lang-label">Shell <tspan class="lang-pct">18.13%</tspan></text>
-<circle cx="162" cy="106.5" r="4.5" fill="#663399"/><text x="172" y="110" class="lang-label">CSS <tspan class="lang-pct">1.27%</tspan></text>
-<circle cx="28" cy="134.5" r="4.5" fill="#000080"/><text x="38" y="138" class="lang-label">Lua <tspan class="lang-pct">1.18%</tspan></text>
-<circle cx="162" cy="134.5" r="4.5" fill="#e34c26"/><text x="172" y="138" class="lang-label">HTML <tspan class="lang-pct">0.83%</tspan></text>
+<circle cx="28" cy="78.5" r="4.5" fill="#dea584"/><text x="38" y="82" class="lang-label">Rust <tspan class="lang-pct">58.98%</tspan></text>
+<circle cx="162" cy="78.5" r="4.5" fill="#3572A5"/><text x="172" y="82" class="lang-label">Python <tspan class="lang-pct">19.96%</tspan></text>
+<circle cx="28" cy="106.5" r="4.5" fill="#89e051"/><text x="38" y="110" class="lang-label">Shell <tspan class="lang-pct">17.82%</tspan></text>
+<circle cx="162" cy="106.5" r="4.5" fill="#663399"/><text x="172" y="110" class="lang-label">CSS <tspan class="lang-pct">1.25%</tspan></text>
+<circle cx="28" cy="134.5" r="4.5" fill="#000080"/><text x="38" y="138" class="lang-label">Lua <tspan class="lang-pct">1.16%</tspan></text>
+<circle cx="162" cy="134.5" r="4.5" fill="#e34c26"/><text x="172" y="138" class="lang-label">HTML <tspan class="lang-pct">0.81%</tspan></text>
 </svg>
