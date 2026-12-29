@@ -176,7 +176,9 @@ query($searchQuery: String!, $cursor: String) {
 }
 """
 
-IGNORED_UPSTREAM_REPOS = frozenset({"beucismis/awesome-fetch", "nikgapps/config"})
+IGNORED_UPSTREAM_REPOS = frozenset(
+    {"beucismis/awesome-fetch", "nikgapps/config", "ratatui/awesome-ratatui"}
+)
 
 
 class GitHubApiError(RuntimeError):

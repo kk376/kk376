@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="165" viewBox="0 0 300 165" role="img" aria-labelledby="card-title">
+<title id="card-title">Most Used Languages</title>
+<style>
+.title { font: 700 17px 'Segoe UI',Ubuntu,Cantarell,'Helvetica Neue',Arial,sans-serif; fill: #8839ef; }
+.label { font: 600 13.5px 'Segoe UI',Ubuntu,Cantarell,'Helvetica Neue',Arial,sans-serif; fill: #4c4f69; }
+.value { font: 700 13.5px 'Segoe UI',Ubuntu,Cantarell,'Helvetica Neue',Arial,sans-serif; fill: #4c4f69; font-variant-numeric: tabular-nums; }
+.muted { font: 500 12px 'Segoe UI',Ubuntu,Cantarell,'Helvetica Neue',Arial,sans-serif; fill: #6c6f85; }
+.lang-title { font: 700 16px 'Segoe UI',Ubuntu,Cantarell,'Helvetica Neue',Arial,sans-serif; fill: #8839ef; }
+.lang-label { font: 500 11px 'Segoe UI',Ubuntu,Cantarell,'Helvetica Neue',Arial,sans-serif; fill: #4c4f69; font-variant-numeric: tabular-nums; }
+.lang-pct { font: 500 11px 'Segoe UI',Ubuntu,Cantarell,'Helvetica Neue',Arial,sans-serif; fill: #6c6f85; }
+</style>
+<rect x="0.5" y="0.5" width="299" height="164" rx="10" fill="#eff1f5" stroke="#ccd0da" stroke-width="1"/>
+<text x="24" y="31" class="lang-title">Most Used Languages</text>
+<defs><clipPath id="lang-bar-clip"><rect x="24" y="48" width="252" height="8" rx="4"/></clipPath></defs><g clip-path="url(#lang-bar-clip)">
+<rect x="24.00" y="48" width="148.39" height="8" fill="#dea584"/>
+<rect x="172.39" y="48" width="50.64" height="8" fill="#3572A5"/>
+<rect x="223.03" y="48" width="44.84" height="8" fill="#89e051"/>
+<rect x="267.87" y="48" width="3.15" height="8" fill="#663399"/>
+<rect x="271.02" y="48" width="2.93" height="8" fill="#000080"/>
+<rect x="273.95" y="48" width="2.05" height="8" fill="#e34c26"/>
+</g>
+<circle cx="28" cy="78.5" r="4.5" fill="#dea584"/><text x="38" y="82" class="lang-label">Rust <tspan class="lang-pct">58.88%</tspan></text>
+<circle cx="162" cy="78.5" r="4.5" fill="#3572A5"/><text x="172" y="82" class="lang-label">Python <tspan class="lang-pct">20.10%</tspan></text>
+<circle cx="28" cy="106.5" r="4.5" fill="#89e051"/><text x="38" y="110" class="lang-label">Shell <tspan class="lang-pct">17.79%</tspan></text>
+<circle cx="162" cy="106.5" r="4.5" fill="#663399"/><text x="172" y="110" class="lang-label">CSS <tspan class="lang-pct">1.25%</tspan></text>
+<circle cx="28" cy="134.5" r="4.5" fill="#000080"/><text x="38" y="138" class="lang-label">Lua <tspan class="lang-pct">1.16%</tspan></text>
+<circle cx="162" cy="134.5" r="4.5" fill="#e34c26"/><text x="172" y="138" class="lang-label">HTML <tspan class="lang-pct">0.81%</tspan></text>
+</svg>

@@ -51,16 +51,17 @@ def _write_svgs(root: Path, stats: GitHubStats, portrait_path: Path, username: s
     (root / "light_mode.svg").write_text(light_svg, encoding="utf-8")
 
     cards_dir = root / DEFAULT_CARDS_DIR
-    cards_dir.mkdir(parents=True, exist_ok=True)
-    (cards_dir / "stats.svg").write_text(render_stats_card(username, stats, MOCHA_THEME), encoding="utf-8")
-    (cards_dir / "top-langs.svg").write_text(render_top_langs_card(stats, MOCHA_THEME), encoding="utf-8")
     streak = stats.streak or StreakStats(stats.commits, "All Time", 0, "No active streak", 0, "—")
-    (cards_dir / "streak.svg").write_text(render_streak_card(streak, MOCHA_THEME), encoding="utf-8")
-    for repo in stats.pinned_repos:
-        (cards_dir / f"pin-{repo.name}.svg").write_text(
-            render_repo_pin_card(repo, MOCHA_THEME),
-            encoding="utf-8",
-        )
+    for target_dir, theme in ((cards_dir, MOCHA_THEME), (cards_dir / "light", LATTE_THEME)):
+        target_dir.mkdir(parents=True, exist_ok=True)
+        (target_dir / "stats.svg").write_text(render_stats_card(username, stats, theme), encoding="utf-8")
+        (target_dir / "top-langs.svg").write_text(render_top_langs_card(stats, theme), encoding="utf-8")
+        (target_dir / "streak.svg").write_text(render_streak_card(streak, theme), encoding="utf-8")
+        for repo in stats.pinned_repos:
+            (target_dir / f"pin-{repo.name}.svg").write_text(
+                render_repo_pin_card(repo, theme),
+                encoding="utf-8",
+            )
 
 
 def main(argv: list[str] | None = None) -> int:

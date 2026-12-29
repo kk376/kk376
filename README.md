@@ -10,12 +10,6 @@
 
 <br/><br/>
 
-<a href="https://github.com/kk376">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=20&duration=3000&pause=1000&color=CBA6F7&center=true&vCenter=true&width=780&lines=BCA+Graduate+(8.21+CGPA)+%C2%B7+Data+Analytics+%26+Python+Backends;34+Merged+Upstream+PRs+Across+21+External+Repositories;Building+kkfetch%2C+kktypr%2C+kkpdf-zed+%26+fedora-post-install" alt="Typing SVG Subtitle" />
-</a>
-
-<br/><br/>
-
 <a href="https://linkedin.com/in/kushagra-kumar376">
   <img src="https://img.shields.io/badge/LinkedIn-1e1e2e?style=for-the-badge&logo=linkedin&logoColor=89b4fa&labelColor=181825" alt="LinkedIn" />
 </a>
@@ -80,19 +74,9 @@ Thanks to [Andrew Grant (`Andrew6rant`)](https://github.com/Andrew6rant/Andrew6r
 
 ---
 
-### Focus & Operational Context
-
-| Domain | Operational Context |
-| :--- | :--- |
-| **Data Analytics & BI** | Data cleaning, exploratory analysis, and reporting with Python, Pandas, Excel, and Power BI |
-| **Backend & APIs** | Building REST APIs and data-backed services with FastAPI, Django, and PostgreSQL |
-| **Systems & Tooling** | Cross-platform workflows (Fedora Linux 45 / Windows 11), Docker, CI/CD, and Rust/Bash CLI tools |
-
----
-
 ### Upstream Open Source Contributions
 
-<!-- UPSTREAM_SUMMARY:START -->34 merged PRs across 21 external repositories<!-- UPSTREAM_SUMMARY:END -->:
+<!-- UPSTREAM_SUMMARY:START -->33 merged PRs across 20 external repositories<!-- UPSTREAM_SUMMARY:END -->:
 
 | Repository / Ecosystem | Merged PRs | Scope |
 | :--- | :--- | :--- |
@@ -101,65 +85,47 @@ Thanks to [Andrew Grant (`Andrew6rant`)](https://github.com/Andrew6rant/Andrew6r
 | **[pyjanitor-devs/pyjanitor](https://github.com/pyjanitor-devs/pyjanitor/pull/1857)** | #1857 | Dynamic DataFrame header detection (`find_header()`) and automatic `row_to_names` lookup |
 | **[fastfetch-cli/fastfetch](https://github.com/fastfetch-cli/fastfetch/pull/2693)** | #2693 | Linux AMD GPU `amdgpu.ids` device and revision ID padding |
 | **[h4ckf0r0day/obscura](https://github.com/h4ckf0r0day/obscura/pull/1503)** | #1503 | Cross-origin parent/child frames and named sibling exposure in JS engine |
-| **[bilawalsidhu/gods-eye-view](https://github.com/bilawalsidhu/gods-eye-view/pulls?q=is%3Apr+author%3Akk376)** | #214, #216 | GLSL sonar shader design (integrated upstream in `#706`) and WCAG 2.1 AA HUD accessibility |
-| **[ratatui/awesome-ratatui](https://github.com/ratatui/awesome-ratatui/pull/567)** | #567 | Added `kktypr` entry |
+| **[bilawalsidhu/gods-eye-view](https://github.com/bilawalsidhu/gods-eye-view/pull/216)** | #216 | WCAG 2.1 AA HUD accessibility (plus GLSL sonar shader inspiration integrated upstream in `#706`) |
 
 - **GitHub Achievements (5 Badges):** Galaxy Brain, Pull Shark (X2), Pair Extraordinaire, Starstruck, Quickdraw
 - **Accepted Discussion Solutions (5):** [`ChrisTitusTech/winutil#5194`](https://github.com/ChrisTitusTech/winutil/discussions/5194), [`hyprwm/Hyprland#16807`](https://github.com/hyprwm/Hyprland/discussions/16807), [`community/community#211792`](https://github.com/orgs/community/discussions/211792), [`#211829`](https://github.com/community/community/discussions/211829), [`#211787`](https://github.com/orgs/community/discussions/211787)
-- **Additional Contributions:** GitLab [`mission-center-devs/gng`](https://gitlab.com/mission-center-devs/gng/-/merge_requests/122) discrete GPU D3cold sleep fix; plus `beucismis/awesome-fetch` (`3` PRs) and `nikgapps/config#9442` (`38` merged external GitHub PRs total across `23` external repositories).
+- **Additional Contributions:** GitLab [`mission-center-devs/gng`](https://gitlab.com/mission-center-devs/gng/-/merge_requests/122) discrete GPU D3cold sleep fix; plus `ratatui/awesome-ratatui#567`, `beucismis/awesome-fetch` (`3` PRs), and `nikgapps/config#9442` (`38` merged external GitHub PRs total across `23` external repositories).
 
 ---
 
 ### Featured Engineering Projects
 
 <div align="center">
-  <a href="https://github.com/kk376/kkfetch"><img src="assets/cards/pin-kkfetch.svg" width="49%" alt="kkfetch repository" /></a>
-  <a href="https://github.com/kk376/kktypr"><img src="assets/cards/pin-kktypr.svg" width="49%" alt="kktypr repository" /></a>
+  <a href="https://github.com/kk376/kkfetch">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/cards/pin-kkfetch.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="assets/cards/light/pin-kkfetch.svg" />
+      <img src="assets/cards/pin-kkfetch.svg" width="49%" alt="kkfetch repository" />
+    </picture>
+  </a>
+  <a href="https://github.com/kk376/kktypr">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/cards/pin-kktypr.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="assets/cards/light/pin-kktypr.svg" />
+      <img src="assets/cards/pin-kktypr.svg" width="49%" alt="kktypr repository" />
+    </picture>
+  </a>
   <br/>
-  <a href="https://github.com/kk376/kkpdf-zed"><img src="assets/cards/pin-kkpdf-zed.svg" width="49%" alt="kkpdf-zed repository" /></a>
-  <a href="https://github.com/kk376/fedora-post-install"><img src="assets/cards/pin-fedora-post-install.svg" width="49%" alt="fedora-post-install repository" /></a>
+  <a href="https://github.com/kk376/kkpdf-zed">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/cards/pin-kkpdf-zed.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="assets/cards/light/pin-kkpdf-zed.svg" />
+      <img src="assets/cards/pin-kkpdf-zed.svg" width="49%" alt="kkpdf-zed repository" />
+    </picture>
+  </a>
+  <a href="https://github.com/kk376/fedora-post-install">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/cards/pin-fedora-post-install.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="assets/cards/light/pin-fedora-post-install.svg" />
+      <img src="assets/cards/pin-fedora-post-install.svg" width="49%" alt="fedora-post-install repository" />
+    </picture>
+  </a>
 </div>
-
-<br/>
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/kk376/kkfetch">kkfetch</a></h3>
-      <p>Fast, cross-platform ASCII system information CLI for Linux (including WSL2), Windows, macOS, Android, and BSD, with sub-3ms execution on Linux and Windows. Packaged for Cargo, Homebrew, Scoop, Nix, AUR, and Fedora Copr.</p>
-      <p>
-        <img src="https://img.shields.io/badge/Rust-CLI-1e1e2e?style=flat-square&logo=rust&logoColor=fab387&labelColor=181825" alt="Rust" />
-        <img src="https://img.shields.io/badge/Packaging-Cargo_|_Homebrew_|_Scoop_|_Copr-fab387?style=flat-square&labelColor=181825" alt="Packaging" />
-      </p>
-    </td>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/kk376/kktypr">kktypr</a></h3>
-      <p>Terminal touch typing tutor and developer code syntax trainer in pure Rust (Ratatui and Crossterm), featuring 20 structured lessons, weak-key diagnostics, targeted drills, and a 60 FPS Word Drop mode. Packaged for Cargo, Homebrew, Scoop, Nix, AUR, and Fedora Copr.</p>
-      <p>
-        <img src="https://img.shields.io/badge/Rust-TUI-1e1e2e?style=flat-square&logo=rust&logoColor=fab387&labelColor=181825" alt="Rust TUI" />
-        <img src="https://img.shields.io/badge/Packaging-Cargo_|_Homebrew_|_Scoop_|_Copr-fab387?style=flat-square&labelColor=181825" alt="Packaging" />
-      </p>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/kk376/kkpdf-zed">kkpdf-zed</a></h3>
-      <p>Headless PDF rendering engine, memory-budgeted LRU bitmap cache, and viewer state library using Google Pdfium, designed for Zed Editor and adopted downstream in prebuilt macOS DMGs (TendonT52).</p>
-      <p>
-        <img src="https://img.shields.io/badge/Rust-Library-1e1e2e?style=flat-square&logo=rust&logoColor=fab387&labelColor=181825" alt="Rust Library" />
-        <img src="https://img.shields.io/badge/Engine-Pdfium-89b4fa?style=flat-square&labelColor=181825" alt="Pdfium" />
-      </p>
-    </td>
-    <td width="50%" valign="top">
-      <h3><a href="https://github.com/kk376/fedora-post-install">fedora-post-install</a></h3>
-      <p>Interactive, hardware-aware post-install and debloat suite for Fedora Workstation across x86_64 and aarch64 (50+ stars), with six modular profiles, Secure Boot MOK guidance, dry-run mode, and backup/restore.</p>
-      <p>
-        <img src="https://img.shields.io/badge/Bash-Automation-1e1e2e?style=flat-square&logo=gnubash&logoColor=a6e3a1&labelColor=181825" alt="Bash" />
-        <img src="https://img.shields.io/badge/Fedora-Workstation-1e1e2e?style=flat-square&logo=fedora&logoColor=89b4fa&labelColor=181825" alt="Fedora" />
-      </p>
-    </td>
-  </tr>
-</table>
 
 <p align="center">
   Also: <a href="https://github.com/kk376/kkhypr">kkhypr</a> (Wayland desktop setup) · <a href="https://github.com/kk376/ai-ml-journey">ai-ml-journey</a> (Data analytics &amp; ML exercises)
@@ -170,18 +136,34 @@ Thanks to [Andrew Grant (`Andrew6rant`)](https://github.com/Andrew6rant/Andrew6r
 ### Activity & Contribution Telemetry
 
 <div align="center">
-  <img src="assets/cards/stats.svg" alt="Kushagra's GitHub Stats" width="49%" />
-  <img src="assets/cards/top-langs.svg" alt="Top Languages" width="49%" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/cards/stats.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/cards/light/stats.svg" />
+    <img src="assets/cards/stats.svg" alt="Kushagra's GitHub Stats" width="49%" />
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/cards/top-langs.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/cards/light/top-langs.svg" />
+    <img src="assets/cards/top-langs.svg" alt="Top Languages" width="49%" />
+  </picture>
 </div>
 
 <div align="center">
-  <img src="assets/cards/streak.svg" alt="GitHub Streak" width="99%" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/cards/streak.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/cards/light/streak.svg" />
+    <img src="assets/cards/streak.svg" alt="GitHub Streak" width="99%" />
+  </picture>
 </div>
 
 <div align="center">
 
 <br/>
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:181825,30:1e1e2e,60:313244,80:89b4fa,100:cba6f7&height=120&section=footer" width="100%" alt="Footer Wave" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://capsule-render.vercel.app/api?type=waving&color=0:181825,30:1e1e2e,60:313244,80:89b4fa,100:cba6f7&height=120&section=footer" />
+  <source media="(prefers-color-scheme: light)" srcset="https://capsule-render.vercel.app/api?type=waving&color=0:e6e9ef,30:eff1f5,60:ccd0da,80:1e66f5,100:8839ef&height=120&section=footer" />
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:181825,30:1e1e2e,60:313244,80:89b4fa,100:cba6f7&height=120&section=footer" width="100%" alt="Footer Wave" />
+</picture>
 
 </div>

@@ -10,6 +10,7 @@ from profile_card.cards_renderer import (
 )
 from profile_card.config import (
     GitHubStats,
+    LATTE_THEME,
     LanguageStat,
     MOCHA_THEME,
     PinnedRepo,
@@ -119,6 +120,38 @@ class TestCardsRenderer(unittest.TestCase):
         self.assertIn("Fast &lt;CLI&gt; &amp;", svg)
         self.assertIn("Rust", svg)
         self.assertIn("#dea584", svg)
+
+    def test_cli_write_svgs_generates_mocha_and_latte_card_variants(self) -> None:
+        import tempfile
+        from pathlib import Path
+        from profile_card.cli import _write_svgs
+
+        stats = GitHubStats(
+            owned_repos=18,
+            contributed_repos=37,
+            stars=73,
+            commits=1995,
+            followers=5,
+            loc_added=100,
+            loc_deleted=10,
+            upstream_prs=33,
+            upstream_repos=20,
+            total_prs=92,
+            total_issues=3,
+            languages=(LanguageStat("Rust", "#dea584", 100),),
+            streak=StreakStats(1995, "Apr 17, 2018 - Present", 153, "Jul 30 - Dec 29", 153, "Jul 30 - Dec 29"),
+            pinned_repos=(PinnedRepo("kk376", "kkfetch", "Fast CLI", 5, 2, "Rust", "#dea584"),),
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _write_svgs(root, stats, Path("assets/portrait.json"), username="kk376")
+            dark_card = (root / "assets/cards/stats.svg").read_text(encoding="utf-8")
+            light_card = (root / "assets/cards/light/stats.svg").read_text(encoding="utf-8")
+            self.assertIn(MOCHA_THEME.base, dark_card)
+            self.assertIn(LATTE_THEME.base, light_card)
+            self.assertTrue((root / "assets/cards/light/streak.svg").exists())
+            self.assertTrue((root / "assets/cards/light/top-langs.svg").exists())
+            self.assertTrue((root / "assets/cards/light/pin-kkfetch.svg").exists())
 
 
 if __name__ == "__main__":

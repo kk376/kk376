@@ -103,6 +103,7 @@ class TestGitHubClient(unittest.TestCase):
                             {"repository": {"nameWithOwner": "Jxck-S/dashcraft"}},
                             {"repository": {"nameWithOwner": "fastfetch-cli/fastfetch"}},
                             {"repository": {"nameWithOwner": "beucismis/awesome-fetch"}},
+                            {"repository": {"nameWithOwner": "ratatui/awesome-ratatui"}},
                             {"repository": {"nameWithOwner": "nikgapps/config"}},
                         ],
                     }
