@@ -127,10 +127,6 @@ Thanks to [Andrew Grant (`Andrew6rant`)](https://github.com/Andrew6rant/Andrew6r
   </a>
 </div>
 
-<p align="center">
-  Also: <a href="https://github.com/kk376/kkhypr">kkhypr</a> (Wayland desktop setup) · <a href="https://github.com/kk376/ai-ml-journey">ai-ml-journey</a> (Data analytics &amp; ML exercises)
-</p>
-
 ---
 
 ### Activity & Contribution Telemetry
