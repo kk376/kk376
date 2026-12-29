@@ -15,7 +15,7 @@
 <rect x="0.5" y="0.5" width="494" height="194" rx="10" fill="#eff1f5" stroke="#ccd0da" stroke-width="1"/>
 <line x1="165" y1="28" x2="165" y2="167" stroke="#ccd0da" stroke-width="1"/>
 <line x1="330" y1="28" x2="330" y2="167" stroke="#ccd0da" stroke-width="1"/>
-<text x="82.5" y="84" class="big-num" text-anchor="middle">1,995</text>
+<text x="82.5" y="84" class="big-num" text-anchor="middle">1,996</text>
 <text x="82.5" y="116" class="col-label" text-anchor="middle">Total Contributions</text>
 <text x="82.5" y="142" class="date-cap" text-anchor="middle">Apr 17, 2018 - Present</text>
 <circle cx="247.5" cy="68" r="36" fill="none" stroke="#8839ef" stroke-width="4.5"/>
