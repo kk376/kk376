@@ -376,7 +376,9 @@ class GitHubStatsClient:
         for year in range(created_year, self._today.year + 1):
             key = str(year)
             cached = years_cache.get(key)
-            if year < self._today.year and isinstance(cached, dict) and "active_dates" in cached:
+            # Keep prior year mutable during the first week of January so late Dec 31 commits still land.
+            year_settled = (self._today - datetime.date(year, 12, 31)).days > 7
+            if year_settled and isinstance(cached, dict) and "active_dates" in cached:
                 total += int(cached["total"])
                 for raw_date in cached["active_dates"]:
                     active_dates.add(datetime.date.fromisoformat(str(raw_date)))

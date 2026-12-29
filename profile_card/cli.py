@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import argparse
+import datetime
 import os
 import sys
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from profile_card.ascii_portrait import generate_portrait_from_image, load_portrait, save_portrait
 from profile_card.cards_renderer import (
@@ -42,8 +44,9 @@ DEFAULT_STATS_SNAPSHOT = GitHubStats(
 
 def _write_svgs(root: Path, stats: GitHubStats, portrait_path: Path, username: str = DEFAULT_PROFILE.username) -> None:
     portrait = load_portrait(portrait_path)
-    dark_svg = render_profile_svg(DEFAULT_PROFILE, stats, portrait, MOCHA_THEME)
-    light_svg = render_profile_svg(DEFAULT_PROFILE, stats, portrait, LATTE_THEME)
+    profile_today = datetime.datetime.now(ZoneInfo("Asia/Kolkata")).date()
+    dark_svg = render_profile_svg(DEFAULT_PROFILE, stats, portrait, MOCHA_THEME, today=profile_today)
+    light_svg = render_profile_svg(DEFAULT_PROFILE, stats, portrait, LATTE_THEME, today=profile_today)
     (root / "dark_mode.svg").write_text(dark_svg, encoding="utf-8")
     (root / "light_mode.svg").write_text(light_svg, encoding="utf-8")
 

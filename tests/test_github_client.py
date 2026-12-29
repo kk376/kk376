@@ -330,6 +330,70 @@ class TestGitHubClient(unittest.TestCase):
             persisted = json.loads(cache_path.read_text(encoding="utf-8"))
             self.assertEqual(persisted["years"]["2025"]["active_dates"], ["2025-12-31"])
 
+    def test_refreshes_previous_year_during_january_grace_window(self) -> None:
+        transport = FakeTransport([
+            (200, {
+                "data": {
+                    "user": {
+                        "id": "USER_1",
+                        "createdAt": "2026-01-01T00:00:00Z",
+                        "followers": {"totalCount": 5},
+                        "pullRequests": {"totalCount": 92},
+                        "issues": {"totalCount": 3},
+                        "repositoriesContributedTo": {"totalCount": 37},
+                    }
+                }
+            }),
+            (200, {"data": {"user": {"repositories": {"totalCount": 0, "pageInfo": {"hasNextPage": False, "endCursor": None}, "nodes": []}}}}),
+            (200, {"data": {"user": {"repositories": {"pageInfo": {"hasNextPage": False, "endCursor": None}, "nodes": []}}}}),
+            # 2026 must still be queried on 2027-01-02 so Dec 31 commits are picked up.
+            (200, {
+                "data": {
+                    "user": {
+                        "contributionsCollection": {
+                            "contributionCalendar": {
+                                "totalContributions": 10,
+                                "weeks": [{"contributionDays": [{"date": "2026-12-31", "contributionCount": 2}]}],
+                            }
+                        }
+                    }
+                }
+            }),
+            (200, {
+                "data": {
+                    "user": {
+                        "contributionsCollection": {
+                            "contributionCalendar": {
+                                "totalContributions": 1,
+                                "weeks": [{"contributionDays": [{"date": "2027-01-01", "contributionCount": 1}]}],
+                            }
+                        }
+                    }
+                }
+            }),
+            (200, {"data": {"search": {"pageInfo": {"hasNextPage": False, "endCursor": None}, "nodes": []}}}),
+        ])
+
+        with tempfile.TemporaryDirectory() as tmp:
+            cache_path = Path(tmp) / "stats_cache.json"
+            cache_path.write_text(
+                json.dumps({"years": {"2026": {"total": 8, "active_dates": []}}, "repos": {}}),
+                encoding="utf-8",
+            )
+            client = GitHubStatsClient(
+                username="kk376",
+                token="ghp_test",
+                cache_path=cache_path,
+                transport=transport,
+                today=datetime.date(2027, 1, 2),
+            )
+            stats = client.fetch_stats()
+            self.assertEqual(stats.commits, 11)
+            self.assertIsNotNone(stats.streak)
+            assert stats.streak is not None
+            self.assertEqual(stats.streak.current_streak, 2)
+            self.assertEqual(stats.streak.current_range, "Dec 31, 2026 - Jan 1, 2027")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -2,7 +2,7 @@ name: Sync Profile Card
 
 on:
   schedule:
-    - cron: "0 4,16 * * *"
+    - cron: "0 */6 * * *"
   workflow_dispatch:
   push:
     branches:
