@@ -104,7 +104,7 @@ def render_stats_card(username: str, stats: GitHubStats, theme: ThemePalette = M
     rows = [
         ("star", "Total Stars Earned:", f"{stats.stars:,}"),
         ("commit", "Total Contributions:", f"{stats.commits:,}"),
-        ("pr", "Total PRs:", f"{stats.total_prs:,}"),
+        ("pr", "External PRs:", f"{stats.total_prs:,}"),
         ("issue", "Total Issues:", f"{stats.total_issues:,}"),
         ("repo", "Contributed to (repos):", f"{stats.contributed_repos:,}"),
     ]

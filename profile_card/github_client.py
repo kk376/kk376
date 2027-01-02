@@ -167,6 +167,7 @@ query($searchQuery: String!, $cursor: String) {
     }
     nodes {
       ... on PullRequest {
+        state
         repository {
           nameWithOwner
         }
@@ -179,6 +180,7 @@ query($searchQuery: String!, $cursor: String) {
 IGNORED_UPSTREAM_REPOS = frozenset(
     {"beucismis/awesome-fetch", "nikgapps/config", "ratatui/awesome-ratatui"}
 )
+_ARTCRAFT_EXTRA_REPOS = frozenset({"UCSLabs/mailcraft", "tangency-labs/solidcraft"})
 
 
 class GitHubApiError(RuntimeError):
@@ -408,10 +410,16 @@ class GitHubStatsClient:
             total += count
         return total, active_dates
 
-    def _fetch_upstream_prs(self) -> tuple[int, int]:
-        search_query = f"is:pr author:{self.username} is:merged -user:{self.username}"
-        pr_count = 0
-        repos: set[str] = set()
+    def _fetch_upstream_prs(self) -> tuple[int, int, int, int, int, int, int, int]:
+        search_query = f"is:pr author:{self.username} -user:{self.username}"
+        total_external_prs = 0
+        upstream_pr_count = 0
+        upstream_repos: set[str] = set()
+        merged_pr_count = 0
+        merged_repos: set[str] = set()
+        dashcraft_prs = 0
+        artcraft_prs = 0
+        artcraft_repos: set[str] = set()
         cursor: str | None = None
         while True:
             data = self._query(_UPSTREAM_PRS_QUERY, {"searchQuery": search_query, "cursor": cursor})
@@ -420,16 +428,35 @@ class GitHubStatsClient:
                 repo_obj = (node or {}).get("repository")
                 if not repo_obj:
                     continue
+                total_external_prs += 1
+                if str(node.get("state", "MERGED")).upper() != "MERGED":
+                    continue
                 name = repo_obj["nameWithOwner"]
+                merged_pr_count += 1
+                merged_repos.add(name)
                 if name in IGNORED_UPSTREAM_REPOS:
                     continue
-                pr_count += 1
-                repos.add(name)
+                upstream_pr_count += 1
+                upstream_repos.add(name)
+                if name == "Jxck-S/dashcraft":
+                    dashcraft_prs += 1
+                elif name.startswith("storytold/") or name in _ARTCRAFT_EXTRA_REPOS:
+                    artcraft_prs += 1
+                    artcraft_repos.add(name)
             page_info = search["pageInfo"]
             if not page_info["hasNextPage"]:
                 break
             cursor = page_info["endCursor"]
-        return pr_count, len(repos)
+        return (
+            total_external_prs,
+            upstream_pr_count,
+            len(upstream_repos),
+            merged_pr_count,
+            len(merged_repos),
+            dashcraft_prs,
+            artcraft_prs,
+            len(artcraft_repos),
+        )
 
     def fetch_stats(self) -> GitHubStats:
         """Query GitHub GraphQL API and persist updated stats cache."""
@@ -439,7 +466,6 @@ class GitHubStatsClient:
         created_at = datetime.date.fromisoformat(meta["createdAt"][:10])
         created_year = created_at.year
         followers = int(meta["followers"]["totalCount"])
-        total_prs = int((meta.get("pullRequests") or {}).get("totalCount", 0))
         total_issues = int((meta.get("issues") or {}).get("totalCount", 0))
         contributed_repos = int(meta["repositoriesContributedTo"]["totalCount"])
 
@@ -476,7 +502,16 @@ class GitHubStatsClient:
         cache["repos"] = new_repos_cache
         commits, active_dates = self._fetch_yearly_contributions(created_year, cache)
         self._save_cache(cache)
-        upstream_prs, upstream_repos = self._fetch_upstream_prs()
+        (
+            total_external_prs,
+            upstream_prs,
+            upstream_repos,
+            external_merged_prs,
+            external_merged_repos,
+            dashcraft_prs,
+            artcraft_prs,
+            artcraft_repos,
+        ) = self._fetch_upstream_prs()
         streak = compute_streak_stats(active_dates, commits, created_at, self._today)
 
         return GitHubStats(
@@ -489,7 +524,12 @@ class GitHubStatsClient:
             loc_deleted=loc_deleted,
             upstream_prs=upstream_prs,
             upstream_repos=upstream_repos,
-            total_prs=total_prs,
+            external_merged_prs=external_merged_prs,
+            external_merged_repos=external_merged_repos,
+            dashcraft_prs=dashcraft_prs,
+            artcraft_prs=artcraft_prs,
+            artcraft_repos=artcraft_repos,
+            total_prs=total_external_prs,
             total_issues=total_issues,
             languages=languages,
             streak=streak,

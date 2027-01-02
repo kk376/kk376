@@ -95,7 +95,16 @@ def main(argv: list[str] | None = None) -> int:
         client = GitHubStatsClient(username=username, token=token, cache_path=args.cache)
         stats = client.fetch_stats()
         _write_svgs(args.root, stats, args.portrait, username=username)
-        sync_readme_file(args.root / "README.md", stats.upstream_prs, stats.upstream_repos)
+        sync_readme_file(
+            args.root / "README.md",
+            stats.upstream_prs,
+            stats.upstream_repos,
+            external_merged_prs=stats.external_merged_prs,
+            external_merged_repos=stats.external_merged_repos,
+            dashcraft_prs=stats.dashcraft_prs,
+            artcraft_prs=stats.artcraft_prs,
+            artcraft_repos=stats.artcraft_repos,
+        )
         print(
             f"Synced @{username}: repos={stats.owned_repos} ({stats.contributed_repos} contrib), "
             f"stars={stats.stars}, commits={stats.commits}, loc={stats.loc_net:+d}, "

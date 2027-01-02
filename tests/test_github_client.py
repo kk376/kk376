@@ -300,7 +300,18 @@ class TestGitHubClient(unittest.TestCase):
                     }
                 }
             }),
-            (200, {"data": {"search": {"pageInfo": {"hasNextPage": False, "endCursor": None}, "nodes": []}}}),
+            (200, {
+                "data": {
+                    "search": {
+                        "pageInfo": {"hasNextPage": False, "endCursor": None},
+                        "nodes": [
+                            {"state": "MERGED", "repository": {"nameWithOwner": "Jxck-S/dashcraft"}},
+                            {"state": "OPEN", "repository": {"nameWithOwner": "storytold/materialcraft"}},
+                            {"state": "CLOSED", "repository": {"nameWithOwner": "storytold/pdfcraft"}},
+                        ],
+                    }
+                }
+            }),
         ])
 
         with tempfile.TemporaryDirectory() as tmp:
@@ -317,7 +328,11 @@ class TestGitHubClient(unittest.TestCase):
             )
             stats = client.fetch_stats()
 
-            self.assertEqual(stats.total_prs, 91)
+            # total_prs counts only external (-user:kk376) PRs, never user.pullRequests (91)
+            self.assertEqual(stats.total_prs, 3)
+            self.assertEqual(stats.upstream_prs, 1)
+            self.assertEqual(stats.upstream_repos, 1)
+            self.assertEqual(stats.dashcraft_prs, 1)
             self.assertEqual(stats.total_issues, 3)
             # Private repo languages & pins excluded cleanly
             self.assertEqual([lang.name for lang in stats.languages], ["Rust"])

@@ -38,8 +38,9 @@ class TestCardsRenderer(unittest.TestCase):
         root = ET.fromstring(svg)
         self.assertTrue(root.tag.endswith("svg"))
         self.assertEqual((root.attrib["width"], root.attrib["height"]), ("467", "195"))
-        for token in ("72", "1,987", "91", "3", "37", "#1e1e2e", "#cba6f7"):
+        for token in ("72", "1,987", "91", "3", "37", "External PRs:", "#1e1e2e", "#cba6f7"):
             self.assertIn(token, svg)
+        self.assertNotIn("Total PRs:", svg)
 
     def test_render_top_langs_card_renders_top_six_and_empty_state(self) -> None:
         langs = (

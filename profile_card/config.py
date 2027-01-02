@@ -183,6 +183,11 @@ class GitHubStats:
     loc_deleted: int
     upstream_prs: int = 0
     upstream_repos: int = 0
+    external_merged_prs: int = 0
+    external_merged_repos: int = 0
+    dashcraft_prs: int = 0
+    artcraft_prs: int = 0
+    artcraft_repos: int = 0
     total_prs: int = 0
     total_issues: int = 0
     languages: tuple[LanguageStat, ...] = ()
